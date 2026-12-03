@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #FAF8F2;
+  --ivory-warm: #F3EFE2;
+  --botanical: #2D5037;
+  --botanical-deep: #1E3826;
+  --sage: #586F5D;
+  --gold: #C59B27;
+  --gold-light: #E5C86B;
+  --marigold: #E8A317;
+  --ink: #2B3A2E;
+  --ink-muted: #586F5D;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-ivory-warm: var(--ivory-warm);
+  --color-botanical: var(--botanical);
+  --color-botanical-deep: var(--botanical-deep);
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-marigold: var(--marigold);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --font-serif: var(--font-serif);
+  --font-script: var(--font-script);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Warm, airy handmade parchment paper texture (pure CSS, zero opaque image boxes) */
+.paper-texture {
+  background-color: #FAF8F2;
+  background-image:
+    radial-gradient(at 20% 10%, rgba(232, 163, 23, 0.08) 0px, transparent 52%),
+    radial-gradient(at 85% 25%, rgba(45, 80, 55, 0.05) 0px, transparent 48%),
+    radial-gradient(at 50% 82%, rgba(197, 155, 39, 0.07) 0px, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(45, 80, 55, 0.012) 0px,
+      rgba(45, 80, 55, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 24px), 108vh, 0) rotate(var(--spin, 260deg));
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes goldDustFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(var(--dust-x, 10px), -18px, 0) scale(1.15);
+    opacity: 0.75;
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes slowMandalaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-petal {
+  animation: floatPetal var(--duration, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-gold-dust {
+  animation: goldDustFloat var(--duration, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-gentle-sway {
+  transform-origin: top center;
+  animation: gentleSway 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-mandala-slow {
+  animation: slowMandalaSpin 48s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-petal,
+  .animate-gold-dust,
+  .animate-gentle-sway,
+  .animate-mandala-slow {
+    animation: none !important;
+  }
 }
