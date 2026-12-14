@@ -42,13 +42,16 @@ export function VenueSection() {
           {weddingData.blessingsInterlude.sanskritSubtitle}
         </p>
 
-        <div className="my-6 space-y-1 font-serif italic text-xl text-[#2B3A2E]">
+        {/* Each verse line wraps once at most, evenly, instead of leaving a lone word behind */}
+        <div className="my-6 space-y-2 font-serif italic text-[clamp(18px,5.2vw,21px)] leading-snug text-[#2B3A2E]">
           {weddingData.blessingsInterlude.shayariLines.map((line, idx) => (
-            <p key={idx}>{line}</p>
+            <p key={idx} className="text-balance">
+              {line}
+            </p>
           ))}
         </div>
 
-        <p className="font-serif text-lg leading-relaxed text-[#586F5D]">
+        <p className="text-balance font-serif text-lg leading-relaxed text-[#586F5D]">
           {weddingData.blessingsInterlude.gujaratiWelcome}
         </p>
       </motion.div>
@@ -77,18 +80,20 @@ export function VenueSection() {
         <p className="mt-4 font-flourish text-3xl text-[#C59B27] leading-none">
           {weddingData.venue.eyebrow}
         </p>
-        <h3 className="mt-3 font-display text-2xl font-semibold uppercase tracking-[0.1em] text-[#2D5037] leading-snug">
+        <h3 className="mt-3 whitespace-nowrap font-display text-[clamp(19px,6vw,24px)] font-semibold uppercase tracking-[0.1em] text-[#2D5037] leading-snug">
           {weddingData.venue.name}
         </h3>
         <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#586F5D] font-medium">
           {weddingData.venue.city}
         </p>
 
-        <div className="mt-4 space-y-0.5 font-serif text-lg text-[#2B3A2E]">
+        <address className="mt-4 space-y-0.5 font-serif text-[clamp(17px,4.9vw,19px)] not-italic text-[#2B3A2E]">
           {weddingData.venue.addressLines.map((line, idx) => (
-            <p key={idx}>{line}</p>
+            <p key={idx} className="whitespace-nowrap">
+              {line}
+            </p>
           ))}
-        </div>
+        </address>
 
         <motion.a
           href={weddingData.venue.mapUrl}
@@ -125,7 +130,7 @@ export function VenueSection() {
           {weddingData.monogram}
         </motion.p>
 
-        <p className="mt-3 px-6 font-serif text-xl text-[#2B3A2E]">
+        <p className="mt-3 max-w-xs px-6 text-balance font-serif text-xl text-[#2B3A2E]">
           {weddingData.footer.familiesLine}
         </p>
         <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">

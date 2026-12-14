@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
-  Pinyon_Script,
+  Allura,
   Great_Vibes,
   Cinzel,
   Plus_Jakarta_Sans,
   Tiro_Devanagari_Sanskrit,
 } from "next/font/google";
 import "./globals.css";
+import { weddingData } from "@/src/data/weddingData";
 
 /** Body copy, poetry & quiet details: elegant upright/italic serif. */
 const cormorant = Cormorant_Garamond({
@@ -18,8 +19,8 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-/** Couple names: the most ornate copperplate script (highest importance). */
-const pinyon = Pinyon_Script({
+/** Couple names: elegant script with clearly legible capitals (highest importance). */
+const allura = Allura({
   variable: "--font-script",
   subsets: ["latin"],
   weight: ["400"],
@@ -58,24 +59,25 @@ const tiroDevanagari = Tiro_Devanagari_Sanskrit({
   display: "swap",
 });
 
-const TITLE = "Aarohi & Vivaan · Shubh Vivah";
-const DESCRIPTION =
-  "With the blessings of Smt. Neha & Shri Rajeshbhai Patel and Smt. Kavita & Shri Nileshbhai Shah, join us to celebrate the wedding of Aarohi & Vivaan on Saturday, 14th February 2027.";
+const { bride, groom, mainDate } = weddingData;
+const COUPLE = `${bride.name} & ${groom.name}`;
+const TITLE = `${COUPLE} · Shubh Vivah`;
+const DESCRIPTION = `With the blessings of ${bride.parentsLines.join(" ")} and ${groom.parentsLines.join(" ")}, join us to celebrate the wedding of ${bride.fullName} & ${groom.fullName} on ${mainDate.dayOfWeek}, ${mainDate.fullDate}.`;
 const SHARE_IMAGE = {
   url: "/images/gujarati-palace.jpg",
   width: 1600,
   height: 900,
-  alt: "Watercolour Gujarati haveli: the wedding invitation of Aarohi & Vivaan",
+  alt: `Watercolour Gujarati haveli: the wedding invitation of ${COUPLE}`,
 };
 
 export const metadata: Metadata = {
   // Absolute base for share-image URLs. Set NEXT_PUBLIC_SITE_URL to the live domain when deploying.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: `${TITLE} | 14th February 2027`,
+  title: `${TITLE} | ${mainDate.fullDate}`,
   description: DESCRIPTION,
   applicationName: TITLE,
-  keywords: ["Aarohi", "Vivaan", "wedding invitation", "Shubh Vivah", "Gujarati wedding", "14 February 2027"],
-  authors: [{ name: "The Patel & Shah families" }],
+  keywords: [bride.fullName, groom.fullName, "wedding invitation", "Shubh Vivah", "Gujarati wedding", mainDate.fullDate],
+  authors: [{ name: "The Gandhi & Patel families" }],
   // A personal invitation: keep it out of search engines (link sharing still works).
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   formatDetection: { telephone: false, email: false, address: false },
@@ -83,17 +85,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: TITLE,
-    title: "You're invited · Aarohi & Vivaan · Shubh Vivah",
+    title: `You're invited · ${TITLE}`,
     description: DESCRIPTION,
     images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "You're invited · Aarohi & Vivaan · Shubh Vivah",
+    title: `You're invited · ${TITLE}`,
     description: DESCRIPTION,
     images: [SHARE_IMAGE.url],
   },
-  appleWebApp: { capable: true, title: "Aarohi & Vivaan", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: COUPLE, statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -112,7 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${pinyon.variable} ${greatVibes.variable} ${cinzel.variable} ${plusJakarta.variable} ${tiroDevanagari.variable} h-full overflow-hidden overscroll-none antialiased`}
+      className={`${cormorant.variable} ${allura.variable} ${greatVibes.variable} ${cinzel.variable} ${plusJakarta.variable} ${tiroDevanagari.variable} h-full overflow-hidden overscroll-none antialiased`}
     >
       <body className="h-full overflow-hidden overscroll-none bg-[#FAF8F2] text-[#2B3A2E] font-sans selection:bg-[#E8A317]/25 selection:text-[#2D5037]">
         {children}

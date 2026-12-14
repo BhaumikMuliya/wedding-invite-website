@@ -244,7 +244,7 @@ export function HeroSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.75 }}
-          className="max-w-sm font-serif italic text-xl sm:text-[22px] leading-relaxed text-[#586F5D]"
+          className="max-w-sm text-balance font-serif italic text-xl sm:text-[22px] leading-relaxed text-[#586F5D]"
         >
           &ldquo;{weddingData.openingShayari}&rdquo;
         </motion.blockquote>
@@ -259,31 +259,41 @@ export function HeroSection() {
           className="space-y-9"
         >
           {[weddingData.bride, weddingData.groom].map((person, idx) => (
-            <React.Fragment key={person.name}>
+            <React.Fragment key={person.fullName}>
               {idx === 1 && <BotanicalSprig className="mx-auto w-7 h-7" />}
               <div>
-                <p className="font-script text-5xl text-[#2D5037] leading-tight">{person.name}</p>
+                <p className="whitespace-nowrap font-script text-[clamp(40px,12.5vw,52px)] text-[#2D5037] leading-tight">
+                  {person.fullName}
+                </p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.28em] text-[#C59B27] font-semibold">
                   {person.parentsLabel}
                 </p>
-                <p className="mt-1 font-serif text-xl text-[#2B3A2E]">{person.parentsNames}</p>
+                {/* Parents' names on deliberate lines, sized so neither line ever wraps */}
+                <p className="mt-1 font-serif text-[clamp(17px,5.2vw,21px)] leading-snug text-[#2B3A2E]">
+                  {person.parentsLines.map((line) => (
+                    <span key={line} className="block whitespace-nowrap">
+                      {line}
+                    </span>
+                  ))}
+                </p>
               </div>
             </React.Fragment>
           ))}
 
           {/* Editorial date lockup */}
           <div className="pt-4 flex flex-col items-center">
-            <p className="font-display text-xs uppercase tracking-[0.34em] text-[#586F5D]">February</p>
+            <p className="font-display text-xs uppercase tracking-[0.34em] text-[#586F5D]">{weddingData.mainDate.month}</p>
             <div className="mt-2 flex items-center justify-center gap-4 sm:gap-5">
               <span className="font-display text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">
                 {weddingData.mainDate.dayOfWeek}
               </span>
               <span className="border-x border-[#C59B27]/65 px-5 py-1 font-display text-5xl font-semibold leading-none gold-foil">
-                14
+                {weddingData.mainDate.day}
               </span>
-              <span className="font-display text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">2027</span>
+              <span className="font-display text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">
+                {weddingData.mainDate.year}
+              </span>
             </div>
-            <p className="mt-3 font-serif italic text-base text-[#586F5D]">{weddingData.mainDate.vikramSamvat}</p>
           </div>
         </motion.div>
       </section>
