@@ -4,18 +4,23 @@ import React from "react";
 import { motion } from "framer-motion";
 import { MapPin, ExternalLink, ArrowUp } from "lucide-react";
 import { weddingData } from "@/src/data/weddingData";
+import { useScrollRoot } from "@/src/components/ScrollRoot";
 import {
   FloralGarlandDivider,
-  BotanicalSprig,
+  FloralCorner,
+  KalashIcon,
+  PaisleyMotif,
 } from "@/src/components/TraditionalMotifs";
 
 export function VenueSection() {
+  const scrollRoot = useScrollRoot();
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollRoot.current?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <section className="relative pt-10 pb-16 px-6 sm:px-8 flex flex-col items-center text-center">
+    <section className="relative pt-10 pb-0 px-6 sm:px-8 flex flex-col items-center text-center overflow-hidden">
+      <PaisleyMotif className="pointer-events-none absolute -right-3 top-40 w-20 h-24 opacity-[0.13] rotate-[200deg]" />
       {/* Transparent SVG Botanical Garland (zero opaque background box) */}
       <FloralGarlandDivider className="mb-8" />
 
@@ -27,25 +32,28 @@ export function VenueSection() {
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-sm py-4"
       >
-        <p className="text-[11px] uppercase tracking-[0.26em] text-[#C59B27] font-semibold">
+        <h2 className="font-deva text-4xl text-[#2D5037] leading-snug">
+          {weddingData.blessingsInterlude.sanskritTitleDeva}
+        </h2>
+        <p className="mt-1 font-display text-sm uppercase tracking-[0.3em] gold-foil">
+          {weddingData.blessingsInterlude.sanskritTitle}
+        </p>
+        <p className="mt-2 text-[10px] uppercase tracking-[0.26em] text-[#586F5D] font-medium">
           {weddingData.blessingsInterlude.sanskritSubtitle}
         </p>
-        <h2 className="mt-2 font-script text-5xl text-[#2D5037]">
-          {weddingData.blessingsInterlude.sanskritTitle}
-        </h2>
 
-        <div className="my-5 space-y-1 font-serif italic text-lg text-[#2B3A2E]">
+        <div className="my-6 space-y-1 font-serif italic text-xl text-[#2B3A2E]">
           {weddingData.blessingsInterlude.shayariLines.map((line, idx) => (
             <p key={idx}>{line}</p>
           ))}
         </div>
 
-        <p className="text-sm leading-relaxed text-[#586F5D]">
+        <p className="font-serif text-lg leading-relaxed text-[#586F5D]">
           {weddingData.blessingsInterlude.gujaratiWelcome}
         </p>
       </motion.div>
 
-      <BotanicalSprig className="my-10 w-8 h-8" />
+      <KalashIcon className="my-10 w-10 h-10" />
 
       {/* 4. Airy Open Venue Section (No heavy boxed card) */}
       <motion.div
@@ -66,17 +74,17 @@ export function VenueSection() {
           <MapPin className="w-5 h-5 text-[#2D5037]" />
         </div>
 
-        <p className="mt-4 text-[11px] uppercase tracking-[0.26em] text-[#C59B27] font-semibold">
+        <p className="mt-4 font-flourish text-3xl text-[#C59B27] leading-none">
           {weddingData.venue.eyebrow}
         </p>
-        <h3 className="mt-2 font-serif text-3xl font-semibold text-[#2D5037] leading-tight">
+        <h3 className="mt-3 font-display text-2xl font-semibold uppercase tracking-[0.1em] text-[#2D5037] leading-snug">
           {weddingData.venue.name}
         </h3>
         <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#586F5D] font-medium">
           {weddingData.venue.city}
         </p>
 
-        <div className="mt-4 space-y-0.5 font-serif text-base text-[#2B3A2E]">
+        <div className="mt-4 space-y-0.5 font-serif text-lg text-[#2B3A2E]">
           {weddingData.venue.addressLines.map((line, idx) => (
             <p key={idx}>{line}</p>
           ))}
@@ -97,14 +105,27 @@ export function VenueSection() {
       </motion.div>
 
       {/* Closing Footer */}
-      <footer className="mt-14 w-full flex flex-col items-center">
+      <footer className="relative mt-14 -mx-6 sm:-mx-8 w-[calc(100%+3rem)] sm:w-[calc(100%+4rem)] flex flex-col items-center pb-40">
+        {weddingData.assets.floralCorner && (
+          <>
+            <FloralCorner src={weddingData.assets.floralCorner} corner="bottom-left" className="w-[44%] max-w-[230px]" />
+            <FloralCorner src={weddingData.assets.floralCorner} corner="bottom-right" className="w-[44%] max-w-[230px]" />
+          </>
+        )}
+
         <FloralGarlandDivider className="mb-6" />
 
-        <p className="font-script text-4xl text-[#2D5037]">
+        <motion.p
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+          className="font-script text-6xl text-[#2D5037]"
+        >
           {weddingData.monogram}
-        </p>
+        </motion.p>
 
-        <p className="mt-3 font-serif text-lg text-[#2B3A2E]">
+        <p className="mt-3 px-6 font-serif text-xl text-[#2B3A2E]">
           {weddingData.footer.familiesLine}
         </p>
         <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">

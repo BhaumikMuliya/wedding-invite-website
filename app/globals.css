@@ -26,52 +26,89 @@
   --color-ink-muted: var(--ink-muted);
   --font-serif: var(--font-serif);
   --font-script: var(--font-script);
+  --font-flourish: var(--font-flourish);
+  --font-display: var(--font-display);
+  --font-deva: var(--font-deva);
   --font-sans: var(--font-sans);
 }
 
-/* Warm, airy handmade parchment paper texture (pure CSS, zero opaque image boxes) */
+/* Handmade cotton paper (Canva-generated, faint paisley watermark) with CSS warmth on top */
+/*
+ * Handmade cotton paper, generated rather than tiled from a photo, so it can never show
+ * a seam at any screen size:
+ *  - fine grain : tiny 220px noise tile; at this frequency a repeat is imperceptible.
+ *  - mottling   : soft cloudy tone, drawn ONCE and stretched over the whole page
+ *                 (no-repeat, 100% x 100%), so there are no tile edges at all.
+ *  - warm glows : large radial gradients.
+ * Watermark motifs are real elements on top (see <PaperWatermarks />), not baked in.
+ */
 .paper-texture {
-  background-color: #FAF8F2;
+  background-color: #FAF7EE;
   background-image:
-    radial-gradient(at 20% 10%, rgba(232, 163, 23, 0.08) 0px, transparent 52%),
-    radial-gradient(at 85% 25%, rgba(45, 80, 55, 0.05) 0px, transparent 48%),
-    radial-gradient(at 50% 82%, rgba(197, 155, 39, 0.07) 0px, transparent 55%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(45, 80, 55, 0.012) 0px,
-      rgba(45, 80, 55, 0.012) 1px,
-      transparent 1px,
-      transparent 3px
-    );
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 253, 246, 0.85) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 30% at 12% 30%, rgba(232, 163, 23, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 30% at 88% 68%, rgba(197, 155, 39, 0.04) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .24 .5 0 0 0 -.19'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 2400' preserveAspectRatio='none'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .0016' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .68 0 0 0 0 .45 .45 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='800' height='2400' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, 220px 220px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
 }
 
-@keyframes floatPetal {
+/* Scroll container behind the page: same paper tone, so overscroll never shows a seam */
+.paper-backdrop {
+  background-color: #FAF7EE;
+}
+
+/* Faint watermark: makes white image backgrounds disappear into the paper */
+.blend-paper {
+  mix-blend-mode: multiply;
+}
+
+/* Shimmering gold foil text */
+.gold-foil {
+  background: linear-gradient(100deg, #A87F18 0%, #C59B27 30%, #F2D27A 48%, #C59B27 62%, #A87F18 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+/* One-shot petal shower after the doors open */
+@keyframes petalShower {
   0% {
-    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
     opacity: 0;
   }
-  12% {
-    opacity: 0.78;
-  }
-  85% {
-    opacity: 0.65;
-  }
+  8% { opacity: 1; }
+  80% { opacity: 0.9; }
   100% {
-    transform: translate3d(var(--drift-x, 24px), 108vh, 0) rotate(var(--spin, 260deg));
+    transform: translate3d(var(--drift-x, 30px), 110vh, 0) rotate(var(--spin, 420deg)) rotateX(var(--flip, 540deg));
     opacity: 0;
   }
 }
 
-@keyframes goldDustFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(0.9);
-    opacity: 0.25;
-  }
-  50% {
-    transform: translate3d(var(--dust-x, 10px), -18px, 0) scale(1.15);
-    opacity: 0.75;
-  }
+.animate-petal-shower {
+  animation: petalShower var(--duration, 4.5s) cubic-bezier(0.33, 0.1, 0.55, 1) forwards;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Toran (door garland) gentle swing */
+@keyframes toranSwing {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.animate-toran {
+  transform-origin: top center;
+  animation: toranSwing var(--duration, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
 }
 
 @keyframes gentleSway {
@@ -93,18 +130,6 @@
   }
 }
 
-.animate-float-petal {
-  animation: floatPetal var(--duration, 16s) linear infinite;
-  animation-delay: var(--delay, 0s);
-  will-change: transform, opacity;
-}
-
-.animate-gold-dust {
-  animation: goldDustFloat var(--duration, 6s) ease-in-out infinite;
-  animation-delay: var(--delay, 0s);
-  will-change: transform, opacity;
-}
-
 .animate-gentle-sway {
   transform-origin: top center;
   animation: gentleSway 5.5s ease-in-out infinite;
@@ -116,11 +141,51 @@
   will-change: transform;
 }
 
+/*
+ * Ambient falling petals (see AmbientParticles.tsx): three nested compositor-only
+ * animations per petal. Fall is linear; sway and tumble ease back and forth on their
+ * own timings, so the motion never visibly loops.
+ */
+@keyframes petalFall {
+  0%   { transform: translate3d(0, -12vh, 0); opacity: 0; }
+  8%   { opacity: 0.9; }
+  88%  { opacity: 0.85; }
+  100% { transform: translate3d(0, 112vh, 0); opacity: 0; }
+}
+@keyframes petalSway {
+  from { transform: translate3d(calc(var(--sway-x, 24px) * -1), 0, 0); }
+  to   { transform: translate3d(var(--sway-x, 24px), 0, 0); }
+}
+@keyframes petalTumble {
+  0%   { transform: rotate(0deg) rotateY(0deg); }
+  50%  { transform: rotate(160deg) rotateY(180deg); }
+  100% { transform: rotate(360deg) rotateY(360deg); }
+}
+.petal-fall {
+  opacity: 0;
+  animation: petalFall var(--fall, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+.petal-sway {
+  animation: petalSway var(--sway, 4s) ease-in-out infinite alternate;
+  will-change: transform;
+}
+.petal-tumble {
+  animation: petalTumble var(--tumble, 6s) linear infinite;
+  will-change: transform;
+  filter: drop-shadow(0 1px 1px rgba(45, 80, 55, 0.12));
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-petal,
-  .animate-gold-dust,
   .animate-gentle-sway,
-  .animate-mandala-slow {
+  .animate-mandala-slow,
+  .animate-toran,
+  .gold-foil {
     animation: none !important;
+  }
+  .animate-petal-shower,
+  .falling-petals {
+    display: none;
   }
 }

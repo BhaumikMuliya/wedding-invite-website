@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import type { RitualIconKey } from "@/src/data/weddingData";
+import { useScrollRoot } from "@/src/components/ScrollRoot";
 
 /**
  * Delicate hanging golden Indian lantern (Fanoos) SVG for the palace door archway.
@@ -97,7 +98,8 @@ export function CornerBotanicals() {
  * Thin botanical green-to-gold-to-yellow scroll-progress thread fixed at the top of the viewport.
  */
 export function ScrollProgressThread() {
-  const { scrollYProgress } = useScroll();
+  const scrollRoot = useScrollRoot();
+  const { scrollYProgress } = useScroll({ container: scrollRoot });
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 28,
@@ -318,7 +320,8 @@ export function GaneshaIcon({ className = "w-10 h-10" }: { className?: string })
 }
 
 export function MandalaDivider({ className = "" }: { className?: string }) {
-  const { scrollYProgress } = useScroll();
+  const scrollRoot = useScrollRoot();
+  const { scrollYProgress } = useScroll({ container: scrollRoot });
   const scrollRotate = useTransform(scrollYProgress, [0, 1], [0, 90]);
 
   return (
@@ -470,4 +473,265 @@ export function RitualIcon({
         </svg>
       );
   }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Indian ornament set: toran, paisley, mandala watermark, corners    */
+/* ------------------------------------------------------------------ */
+
+/** A single marigold bloom drawn as layered ruffled petals. */
+function Marigold({ x, y, r = 7 }: { x: number; y: number; r?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {Array.from({ length: 10 }).map((_, i) => (
+        <ellipse
+          key={i}
+          cx="0"
+          cy={-r * 0.55}
+          rx={r * 0.38}
+          ry={r * 0.6}
+          fill={i % 2 ? "#E8A317" : "#F2C14E"}
+          transform={`rotate(${i * 36})`}
+        />
+      ))}
+      <circle r={r * 0.45} fill="#D98E0B" />
+      <circle r={r * 0.18} fill="#B5730A" />
+    </g>
+  );
+}
+
+/** Mango leaf (aam patta) used in torans. */
+function MangoLeaf({ x, y, rot = 0, s = 1, shade = "#3B6345" }: { x: number; y: number; rot?: number; s?: number; shade?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <path d="M0 0 C6 6 7 16 0 26 C-7 16 -6 6 0 0 Z" fill={shade} fillOpacity="0.85" />
+      <path d="M0 2 V23" stroke="#C5D3C2" strokeOpacity="0.55" strokeWidth="0.6" />
+    </g>
+  );
+}
+
+/**
+ * Traditional toran: marigold string with hanging mango leaves & jasmine strands.
+ * Each pendant sways independently for a gentle, hand-hung feel.
+ */
+export function Toran({ className = "w-full h-16", count = 9 }: { className?: string; count?: number }) {
+  const width = 480;
+  const step = width / (count + 1);
+  return (
+    <svg viewBox={`0 0 ${width} 90`} fill="none" className={className} aria-hidden="true" preserveAspectRatio="xMidYMin meet">
+      {/* Scalloped marigold rope */}
+      <path
+        d={Array.from({ length: count + 1 })
+          .map((_, i) => `${i === 0 ? "M0 6" : ""} Q${step * i + step / 2} 22 ${step * (i + 1)} 6`)
+          .join(" ")}
+        stroke="#C59B27"
+        strokeOpacity="0.55"
+        strokeWidth="1.2"
+      />
+      {Array.from({ length: (count + 1) * 4 }).map((_, i) => {
+        const t = (i + 0.5) / 4;
+        const seg = Math.floor(t);
+        const local = t - seg;
+        const x = step * t;
+        const y = 6 + 16 * 4 * local * (1 - local) * 0.5;
+        return seg <= count ? <Marigold key={`m${i}`} x={x} y={y + 1} r={4.6} /> : null;
+      })}
+      {/* Pendants */}
+      {Array.from({ length: count }).map((_, i) => {
+        const x = step * (i + 1);
+        const long = i % 2 === 0;
+        return (
+          <g
+            key={`p${i}`}
+            className="animate-toran"
+            style={{ transformOrigin: `${x}px 6px`, transformBox: "view-box", "--duration": `${3.6 + (i % 3) * 0.6}s`, "--delay": `${-i * 0.4}s` } as React.CSSProperties}
+          >
+            <line x1={x} y1="6" x2={x} y2={long ? 56 : 40} stroke="#C59B27" strokeOpacity="0.6" strokeWidth="0.8" />
+            {/* Jasmine buds strand */}
+            {Array.from({ length: long ? 5 : 3 }).map((_, j) => (
+              <circle key={j} cx={x} cy={14 + j * 8} r="2.4" fill="#FFFFFF" stroke="#C59B27" strokeOpacity="0.45" strokeWidth="0.5" />
+            ))}
+            <Marigold x={x} y={long ? 62 : 46} r={6} />
+            <MangoLeaf x={x - 2} y={long ? 66 : 50} rot={18} s={0.7} />
+            <MangoLeaf x={x + 2} y={long ? 66 : 50} rot={-18} s={0.7} shade="#4E7356" />
+          </g>
+        );
+      })}
+      {/* Mango leaves along the rope */}
+      {Array.from({ length: count + 1 }).map((_, i) => (
+        <MangoLeaf key={`l${i}`} x={step * i + step / 2} y={12} rot={i % 2 ? 12 : -12} s={0.55} shade={i % 2 ? "#4E7356" : "#2D5037"} />
+      ))}
+    </svg>
+  );
+}
+
+/** Ornamental paisley (kairi / buta) line motif. Use with low opacity as a watermark. */
+export function PaisleyMotif({ className = "w-16 h-20", color = "#C59B27" }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox="0 0 80 100" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M40 96 C14 96 4 76 8 56 C12 34 32 22 46 14 C54 9 58 4 56 2 C66 8 72 20 70 34 C68 52 66 70 58 84 C54 91 48 96 40 96 Z"
+        stroke={color}
+        strokeWidth="1.4"
+      />
+      <path
+        d="M40 88 C22 88 15 74 18 59 C21 44 34 35 45 28 C51 24 55 20 56 16 C61 24 62 34 61 44 C59 60 56 72 51 80 C48 85 44 88 40 88 Z"
+        stroke={color}
+        strokeWidth="0.9"
+        strokeDasharray="2 2.5"
+      />
+      <circle cx="38" cy="64" r="10" stroke={color} strokeWidth="1" />
+      {Array.from({ length: 8 }).map((_, i) => (
+        <path key={i} d="M38 64 m0 -10 c2.5 -4 2.5 -7 0 -9 c-2.5 2 -2.5 5 0 9 Z" stroke={color} strokeWidth="0.8" transform={`rotate(${i * 45} 38 64)`} />
+      ))}
+      <circle cx="38" cy="64" r="2.5" fill={color} />
+      <path d="M44 40 C48 36 52 36 54 30" stroke={color} strokeWidth="0.9" strokeLinecap="round" />
+      <circle cx="54" cy="29" r="1.6" fill={color} />
+    </svg>
+  );
+}
+
+/** Large, very faint rotating mandala used behind the couple's names. */
+export function MandalaWatermark({ className = "w-[420px] h-[420px]" }: { className?: string }) {
+  const rings = [
+    { r: 40, petals: 8, len: 22 },
+    { r: 70, petals: 16, len: 24 },
+    { r: 102, petals: 24, len: 26 },
+    { r: 136, petals: 32, len: 22 },
+  ];
+  return (
+    <svg viewBox="0 0 320 320" fill="none" className={className} aria-hidden="true">
+      <g transform="translate(160 160)" stroke="#C59B27" strokeWidth="0.8">
+        {rings.map((ring, ri) => (
+          <g key={ri}>
+            <circle r={ring.r} strokeOpacity="0.8" strokeDasharray={ri % 2 ? "2 3" : undefined} />
+            {Array.from({ length: ring.petals }).map((_, i) => (
+              <path
+                key={i}
+                d={`M0 ${-ring.r} C${ring.len * 0.35} ${-ring.r - ring.len * 0.4} ${ring.len * 0.2} ${-ring.r - ring.len * 0.85} 0 ${-ring.r - ring.len} C${-ring.len * 0.2} ${-ring.r - ring.len * 0.85} ${-ring.len * 0.35} ${-ring.r - ring.len * 0.4} 0 ${-ring.r} Z`}
+                transform={`rotate(${(360 / ring.petals) * i + (ri % 2 ? 180 / ring.petals : 0)})`}
+                fill={ri === 0 ? "#E8A317" : "none"}
+                fillOpacity="0.25"
+              />
+            ))}
+          </g>
+        ))}
+        <circle r="14" fill="#E8A317" fillOpacity="0.25" />
+        <circle r="5" fill="#C59B27" fillOpacity="0.6" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Canva watercolor corner bouquet. The source has a white background, so we
+ * multiply-blend it into the paper. `corner` flips it to any of the four corners.
+ */
+export function FloralCorner({
+  src,
+  corner,
+  className = "w-44",
+}: {
+  src: string;
+  corner: "top-left" | "top-right" | "bottom-left" | "bottom-right";
+  className?: string;
+}) {
+  const transform = {
+    "bottom-left": "none",
+    "top-left": "scaleY(-1)",
+    "top-right": "rotate(180deg)",
+    "bottom-right": "scaleX(-1)",
+  }[corner];
+  const position = {
+    "bottom-left": "bottom-0 left-0",
+    "top-left": "top-0 left-0",
+    "top-right": "top-0 right-0",
+    "bottom-right": "bottom-0 right-0",
+  }[corner];
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      style={{ transform }}
+      className={`pointer-events-none select-none absolute blend-paper h-auto ${position} ${className}`}
+    />
+  );
+}
+
+/** Small kalash with coconut & mango leaves, a symbol of auspicious beginnings. */
+export function KalashIcon({ className = "w-8 h-8" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+      <path d="M24 6 C28 6 30 9 30 12 C30 14 27 15 24 15 C21 15 18 14 18 12 C18 9 20 6 24 6 Z" fill="#B5894B" fillOpacity="0.55" stroke="#8A6A2F" strokeWidth="1" />
+      <path d="M16 16 C12 13 9 14 7 16 C10 18 13 18 16 16 Z M32 16 C36 13 39 14 41 16 C38 18 35 18 32 16 Z" fill="#3B6345" fillOpacity="0.8" />
+      <path d="M17 15 H31 L29 19 H19 Z" fill="#C59B27" />
+      <path d="M19 19 C11 22 10 34 16 39 C19 41.5 29 41.5 32 39 C38 34 37 22 29 19 Z" fill="#E8A317" fillOpacity="0.28" stroke="#C59B27" strokeWidth="1.3" />
+      <path d="M14 28 H34" stroke="#C59B27" strokeWidth="0.9" strokeDasharray="1.5 1.5" />
+      <path d="M21 31 L24 26 L27 31 L24 34 Z" fill="#C59B27" fillOpacity="0.6" />
+      <path d="M17 42 H31" stroke="#C59B27" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
+ * Full-width toran band. On mobile a single garland spans the screen; on desktop the
+ * garland is repeated at a fixed tile width so it never grows oversized.
+ */
+export function ToranBand({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`pointer-events-none w-full overflow-hidden ${className}`}>
+      <Toran className="block w-full h-auto lg:hidden" count={7} />
+      <div className="hidden lg:flex justify-center">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <Toran key={i} className="block w-[420px] shrink-0 h-auto" count={7} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Faint watermark motifs pressed into the paper, laid out down the whole page.
+ * Positioned in % of the page height, so they spread naturally however long the page
+ * is; mandalas bleed off the edges like a watermark on a larger sheet. Desktop adds a
+ * second column of motifs in the wide side margins.
+ */
+const WATERMARKS: { top: string; side: "left" | "right"; kind: "mandala" | "paisley"; offset: string; size: string; rotate: number; desktopOnly?: boolean }[] = [
+  { top: "2%", side: "right", kind: "mandala", offset: "-38%", size: "w-[78vw] max-w-[560px]", rotate: 0 },
+  { top: "14%", side: "left", kind: "paisley", offset: "4%", size: "w-14 lg:w-24", rotate: -18 },
+  { top: "22%", side: "left", kind: "mandala", offset: "-42%", size: "w-[82vw] max-w-[620px]", rotate: 12 },
+  { top: "31%", side: "right", kind: "paisley", offset: "5%", size: "w-12 lg:w-20", rotate: 160 },
+  { top: "42%", side: "right", kind: "mandala", offset: "-40%", size: "w-[76vw] max-w-[580px]", rotate: 24 },
+  { top: "53%", side: "left", kind: "paisley", offset: "6%", size: "w-14 lg:w-24", rotate: 20 },
+  { top: "62%", side: "left", kind: "mandala", offset: "-44%", size: "w-[80vw] max-w-[600px]", rotate: 6 },
+  { top: "72%", side: "right", kind: "paisley", offset: "4%", size: "w-12 lg:w-20", rotate: 200 },
+  { top: "82%", side: "right", kind: "mandala", offset: "-38%", size: "w-[78vw] max-w-[560px]", rotate: 18 },
+  { top: "9%", side: "left", kind: "mandala", offset: "12%", size: "w-[300px]", rotate: 30, desktopOnly: true },
+  { top: "37%", side: "right", kind: "paisley", offset: "14%", size: "w-28", rotate: 150, desktopOnly: true },
+  { top: "48%", side: "left", kind: "mandala", offset: "13%", size: "w-[280px]", rotate: 45, desktopOnly: true },
+  { top: "68%", side: "right", kind: "mandala", offset: "12%", size: "w-[300px]", rotate: 15, desktopOnly: true },
+  { top: "88%", side: "left", kind: "paisley", offset: "14%", size: "w-28", rotate: -10, desktopOnly: true },
+];
+
+export function PaperWatermarks() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      {WATERMARKS.map((w, i) => (
+        <div
+          key={i}
+          className={`absolute ${w.size} ${w.desktopOnly ? "hidden lg:block" : ""} ${w.kind === "mandala" ? "opacity-[0.055]" : "opacity-[0.11]"}`}
+          style={{ top: w.top, [w.side]: w.offset, transform: `rotate(${w.rotate}deg)` }}
+        >
+          {w.kind === "mandala" ? (
+            <MandalaWatermark className="h-auto w-full" />
+          ) : (
+            <PaisleyMotif className="h-auto w-full" />
+          )}
+        </div>
+      ))}
+    </div>
+  );
 }

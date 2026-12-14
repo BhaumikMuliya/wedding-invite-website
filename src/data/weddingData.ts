@@ -22,7 +22,7 @@ export interface WeddingFunction {
 }
 
 export interface WeddingAssets {
-  /** Watercolor palace/mandap illustration shown at the base of the hero */
+  /** Canva watercolor Gujarati palace & temple (white background) shown at the base of the hero */
   heroIllustration: string;
   /** Botanical floral garland divider image */
   floralDivider: string;
@@ -30,11 +30,17 @@ export interface WeddingAssets {
   backgroundTexture: string;
   /** Optional custom petal sprite image path (leave empty for crisp inline watercolor SVG petals) */
   petalImage: string;
+  /** Canva watercolor corner bouquet (white roses, marigold, jasmine, gold paisley) on white */
+  floralCorner: string;
+  /** Canva watercolor haveli double doors (portrait, symmetrical) for the mobile intro */
+  doorImage: string;
 }
 
 export interface WeddingData {
   assets: WeddingAssets;
   auspiciousHeader: string;
+  /** Devanagari invocation shown above the names */
+  auspiciousHeaderDeva: string;
   openingShayari: string;
   bride: {
     name: string;
@@ -55,6 +61,7 @@ export interface WeddingData {
   entryOverlay: {
     sealLabel: string;
     subtitle: string;
+    subtitleDeva: string;
     tapHint: string;
   };
   functionsHeading: {
@@ -65,6 +72,7 @@ export interface WeddingData {
   functions: WeddingFunction[];
   blessingsInterlude: {
     sanskritTitle: string;
+    sanskritTitleDeva: string;
     sanskritSubtitle: string;
     shayariLines: string[];
     gujaratiWelcome: string;
@@ -86,12 +94,15 @@ export interface WeddingData {
 
 export const weddingData: WeddingData = {
   assets: {
-    heroIllustration: "/images/heritage-palace.jpg",
+    heroIllustration: "/images/gujarati-palace.jpg",
     floralDivider: "/images/floral-garland.jpg",
-    backgroundTexture: "",
+    backgroundTexture: "/images/paper-texture.jpg",
     petalImage: "",
+    floralCorner: "/images/floral-corner.png",
+    doorImage: "/images/haveli-doors.jpg",
   },
   auspiciousHeader: "|| Shree Ganeshay Namah ||",
+  auspiciousHeaderDeva: "॥ श्री गणेशाय नमः ॥",
   openingShayari:
     "Two souls, two families, one sacred bond—blessed by tradition, written in the stars, and celebrated with those we love most.",
   bride: {
@@ -113,6 +124,7 @@ export const weddingData: WeddingData = {
   entryOverlay: {
     sealLabel: "A & V",
     subtitle: "Shubh Vivah",
+    subtitleDeva: "शुभ विवाह",
     tapHint: "Tap the royal seal to open invitation",
   },
   functionsHeading: {
@@ -220,6 +232,7 @@ export const weddingData: WeddingData = {
   ],
   blessingsInterlude: {
     sanskritTitle: "Atithi Devo Bhava",
+    sanskritTitleDeva: "अतिथि देवो भव",
     sanskritSubtitle: "Our Guests Are Our Greatest Blessing",
     shayariLines: [
       "Kumkum na pagle padharjo, sneh na bandhan bandhajo,",

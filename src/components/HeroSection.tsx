@@ -1,287 +1,242 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Pointer } from "lucide-react";
 import { weddingData } from "@/src/data/weddingData";
 import {
   HeritageVenueBackdrop,
   FloralGarlandDivider,
   BotanicalSprig,
-  HangingLantern,
-  CornerBotanicals,
+  GaneshaIcon,
+  PaisleyMotif,
+  MandalaWatermark,
+  KalashIcon,
 } from "@/src/components/TraditionalMotifs";
+import { PetalShower } from "@/src/components/PetalShower";
+import { DoorIntro, DOOR_EXIT_MS } from "@/src/components/DoorIntro";
+import { HeroFrame } from "@/src/components/HeroFrame";
+import { useScrollRoot, useScrollLock } from "@/src/components/ScrollRoot";
+
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const SHOWER_START_MS = 650;
+const SHOWER_DURATION_MS = 8000;
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
+/**
+ * Soft vignette for the palace painting: fades all four edges into the paper so the
+ * image never shows a cut line, even when it is wider than the screen.
+ */
+const PALACE_MASK =
+  "linear-gradient(to right, transparent 0%, transparent 7%, #000 24%, #000 76%, transparent 93%, transparent 100%), " +
+  "linear-gradient(to bottom, transparent 0%, #000 26%, #000 84%, transparent 100%)";
 
 export function HeroSection() {
   const [doorState, setDoorState] = useState<"closed" | "opening" | "opened">("closed");
+  const [revealed, setRevealed] = useState(false);
+  const [showerOn, setShowerOn] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
+  const startedRef = useRef(false);
 
+  const scrollRoot = useScrollRoot();
   const { scrollYProgress } = useScroll({
+    container: scrollRoot,
     target: heroRef,
     offset: ["start start", "end start"],
   });
-
-  // GPU-composited parallax layers on scroll
   const textY = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15]);
-  const palaceY = useTransform(scrollYProgress, [0, 1], [0, 36]);
-  const palaceScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const mandalaRotate = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
-  const openDoors = () => {
-    if (doorState !== "closed") return;
+  const startShower = useCallback((delay: number) => {
+    setTimeout(() => setShowerOn(true), delay);
+    setTimeout(() => setShowerOn(false), delay + SHOWER_DURATION_MS);
+  }, []);
+
+  /** Mobile: tap/scroll on the doors walks the guest in. */
+  const openDoors = useCallback(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
     setDoorState("opening");
-    setTimeout(() => {
-      setDoorState("opened");
-    }, 950);
-  };
+    setRevealed(true);
+    startShower(SHOWER_START_MS);
+    setTimeout(() => setDoorState("opened"), DOOR_EXIT_MS);
+  }, [startShower]);
 
+  // Desktop has no doors: show the invitation straight away (with the petal shower).
   useEffect(() => {
-    if (doorState !== "closed") return;
-    const handleFirstScroll = () => {
-      if (window.scrollY > 10) {
-        openDoors();
-      }
+    const frame = requestAnimationFrame(() => {
+      if (!window.matchMedia(DESKTOP_QUERY).matches || startedRef.current) return;
+      startedRef.current = true;
+      setIsDesktop(true);
+      setDoorState("opened");
+      setRevealed(true);
+      startShower(300);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [startShower]);
+
+  // While the doors are closed (mobile), stay at the top and let any scroll/swipe open them.
+  const doorsClosed = doorState !== "opened" && !isDesktop;
+  useScrollLock(doorsClosed);
+  useEffect(() => {
+    if (!doorsClosed) return;
+    const open = () => openDoors();
+    window.addEventListener("wheel", open, { passive: true });
+    window.addEventListener("touchmove", open, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", open);
+      window.removeEventListener("touchmove", open);
     };
-    window.addEventListener("scroll", handleFirstScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleFirstScroll);
+  }, [doorsClosed, openDoors]);
+
+  /** Entrance for hero content once the guest is through the doors. */
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 14 },
+    animate: revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 },
+    transition: { duration: 1, delay: revealed ? 0.55 + delay : 0, ease: EASE_OUT },
   });
 
   return (
     <>
-      {/* Old Indian Palace Door Opening Frame Animation */}
-      <AnimatePresence>
-        {doorState !== "opened" && (
-          <motion.div
-            key="palace-doors"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeOut" } }}
-            onClick={openDoors}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#233D2B]/35 backdrop-blur-[2px] cursor-pointer overflow-hidden"
-            role="dialog"
-            aria-label="Open Indian Palace Doors"
-          >
-            {/* Outer Palace Archway Frame */}
-            <div
-              className="relative w-full max-w-[520px] h-full max-h-[920px] flex overflow-hidden shadow-2xl border-x-[6px] border-[#C59B27]/65"
-              style={{ perspective: "1400px" }}
-            >
-              {/* Ornate 5-Lobed Cusped Mughal Archway (inspired by Canva Mehraab frames) */}
-              <svg
-                viewBox="0 0 520 150"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 inset-x-0 z-30 w-full h-32 sm:h-36"
-              >
-                <path
-                  d="M0 0 H520 V110 C495 110 480 96 472 80 C445 92 415 80 404 58 C372 72 338 58 322 36 C295 48 274 30 260 12 C246 30 225 48 198 36 C182 58 148 72 116 58 C105 80 75 92 48 80 C40 96 25 110 0 110 Z"
-                  fill="#2D5037"
-                  stroke="#C59B27"
-                  strokeWidth="2.5"
-                />
-                <path
-                  d="M12 98 C35 98 48 86 55 72 C80 82 108 72 118 52 C148 64 180 52 195 32 C220 42 244 26 260 12 C276 26 300 42 325 32 C340 52 372 64 402 52 C412 72 440 82 465 72 C472 86 485 98 508 98"
-                  fill="none"
-                  stroke="#F2C14E"
-                  strokeOpacity="0.65"
-                  strokeWidth="1.2"
-                  strokeDasharray="4 4"
-                />
-              </svg>
+      <PetalShower active={showerOn} />
+      <DoorIntro state={doorState} onOpen={openDoors} doorImage={weddingData.assets.doorImage} />
 
-              {/* Hanging Golden Indian Lanterns inside the arch */}
-              <motion.div
-                animate={{ rotate: [-1.8, 1.8, -1.8] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                style={{ transformOrigin: "top center" }}
-                className="pointer-events-none absolute left-5 sm:left-8 top-20 z-30"
-              >
-                <HangingLantern className="w-8 sm:w-9 h-28" />
-              </motion.div>
-              <motion.div
-                animate={{ rotate: [1.8, -1.8, 1.8] }}
-                transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-                style={{ transformOrigin: "top center" }}
-                className="pointer-events-none absolute right-5 sm:right-8 top-20 z-30"
-              >
-                <HangingLantern className="w-8 sm:w-9 h-28" />
-              </motion.div>
-
-              {/* Left Carved Indian Palace Door */}
-              <motion.div
-                initial={{ rotateY: 0, x: "0%" }}
-                animate={
-                  doorState === "opening"
-                    ? { rotateY: -88, x: "-12%", opacity: 0.35 }
-                    : { rotateY: 0, x: "0%", opacity: 1 }
-                }
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformOrigin: "left center", transformStyle: "preserve-3d" }}
-                className="relative w-1/2 h-full bg-gradient-to-br from-[#F3EFE2] via-[#EAE3CE] to-[#DFD5BA] border-r-2 border-[#C59B27]/80 flex flex-col justify-between p-4 sm:p-6 pt-24"
-              >
-                {/* Carved Door Panels */}
-                <div className="flex-1 grid grid-rows-3 gap-3.5 my-2">
-                  {[0, 1, 2].map((panel) => (
-                    <div
-                      key={panel}
-                      className="relative rounded-t-3xl rounded-b-lg border-2 border-[#C59B27]/55 bg-[#FAF8F2]/65 shadow-inner flex items-center justify-center"
-                    >
-                      <div className="h-3/4 w-3/4 rounded-t-2xl rounded-b border border-[#2D5037]/20 flex items-center justify-center">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#C59B27]/70" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {/* Left Brass Door Ring */}
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
-                  <div className="h-8 w-8 rounded-full border-[3px] border-[#C59B27] bg-[#FAF8F2] shadow-md flex items-center justify-center">
-                    <span className="h-2 w-2 rounded-full bg-[#2D5037]" />
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Right Carved Indian Palace Door */}
-              <motion.div
-                initial={{ rotateY: 0, x: "0%" }}
-                animate={
-                  doorState === "opening"
-                    ? { rotateY: 88, x: "12%", opacity: 0.35 }
-                    : { rotateY: 0, x: "0%", opacity: 1 }
-                }
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformOrigin: "right center", transformStyle: "preserve-3d" }}
-                className="relative w-1/2 h-full bg-gradient-to-bl from-[#F3EFE2] via-[#EAE3CE] to-[#DFD5BA] border-l-2 border-[#C59B27]/80 flex flex-col justify-between p-4 sm:p-6 pt-24"
-              >
-                {/* Carved Door Panels */}
-                <div className="flex-1 grid grid-rows-3 gap-3.5 my-2">
-                  {[0, 1, 2].map((panel) => (
-                    <div
-                      key={panel}
-                      className="relative rounded-t-3xl rounded-b-lg border-2 border-[#C59B27]/55 bg-[#FAF8F2]/65 shadow-inner flex items-center justify-center"
-                    >
-                      <div className="h-3/4 w-3/4 rounded-t-2xl rounded-b border border-[#2D5037]/20 flex items-center justify-center">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#C59B27]/70" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {/* Right Brass Door Ring */}
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
-                  <div className="h-8 w-8 rounded-full border-[3px] border-[#C59B27] bg-[#FAF8F2] shadow-md flex items-center justify-center">
-                    <span className="h-2 w-2 rounded-full bg-[#2D5037]" />
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Center Tap-to-Open Medallion */}
-              <motion.div
-                animate={
-                  doorState === "opening"
-                    ? { scale: 1.2, opacity: 0 }
-                    : { scale: 1, opacity: 1 }
-                }
-                transition={{ duration: 0.35 }}
-                className="pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center px-6 text-center"
-              >
-                <div className="rounded-full border-2 border-[#C59B27] bg-[#FAF8F2]/95 px-6 py-3 shadow-[0_12px_32px_rgba(45,80,55,0.28)]">
-                  <p className="font-script text-3xl text-[#2D5037] leading-none">
-                    {weddingData.entryOverlay.sealLabel}
-                  </p>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.24em] text-[#586F5D] font-semibold">
-                    Tap to Open Doors
-                  </p>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* FIRST SCREEN: Pure Editorial Layout matching reference */}
+      {/* FIRST SCREEN: exactly one mobile viewport; edge to edge on desktop */}
       <section
         ref={heroRef}
         id="top"
-        className="relative min-h-[100dvh] flex flex-col justify-between items-center text-center pt-7 overflow-hidden"
+        className="relative flex h-svh min-h-[620px] w-full flex-col items-center overflow-hidden text-center"
       >
-        {/* Transparent White-Floral, Yellow-Flower & Green-Leaf Corner Framing */}
-        <CornerBotanicals />
+        <HeroFrame />
 
-        {/* Very Top: Single line text saying Shree Ganeshay Namah (no illustration or note) */}
-        <motion.p
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="relative z-10 px-4 text-[11px] uppercase tracking-[0.28em] text-[#586F5D] font-medium"
-        >
-          Shree Ganeshay Namah
-        </motion.p>
-
-        {/* Center of Screen: Cursive Bride & Groom Names with Scroll Parallax */}
+        {/* Walk-in: content starts slightly "closer" and settles as the guest steps through */}
         <motion.div
-          style={{ y: textY, opacity: textOpacity }}
-          className="relative z-10 flex flex-col items-center px-6 my-auto py-8"
+          initial={{ scale: 1.08 }}
+          animate={{ scale: revealed ? 1 : 1.08 }}
+          transition={{ duration: DOOR_EXIT_MS / 1000, ease: [0.45, 0, 0.15, 1], delay: revealed ? 0.25 : 0 }}
+          style={{ transformOrigin: "50% 40%" }}
+          className="relative z-10 flex w-full shrink-0 flex-col items-center pt-[min(8.5svh,96px)] lg:pt-[6svh]"
         >
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.1 }}
-            className="font-script text-[64px] sm:text-[76px] leading-[1.05] text-[#2D5037] font-normal"
-          >
-            {weddingData.bride.name}
-          </motion.h1>
+          {/* Ganesh invocation */}
+          <motion.div {...rise(0)} className="flex flex-col items-center px-4">
+            <GaneshaIcon className="w-9 h-9 lg:w-11 lg:h-11 text-[#2D5037]" />
+            <p className="mt-1 font-deva text-lg lg:text-xl text-[#B5730A]">{weddingData.auspiciousHeaderDeva}</p>
+            <p className="mt-0.5 font-display text-[9px] lg:text-[11px] uppercase tracking-[0.32em] text-[#586F5D]">
+              Shree Ganeshay Namah
+            </p>
+          </motion.div>
 
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.25 }}
-            className="my-1 font-serif italic text-2xl sm:text-3xl text-[#C59B27]"
+          {/* Couple names over a slowly turning mandala */}
+          <motion.div
+            style={{ y: textY, opacity: textOpacity }}
+            className="relative flex flex-col items-center px-6 pt-[3svh]"
           >
-            &amp;
-          </motion.span>
+            <motion.div
+              aria-hidden="true"
+              style={{ rotate: mandalaRotate }}
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -z-10"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={revealed ? { opacity: 0.22, scale: 1 } : { opacity: 0, scale: 0.85 }}
+                transition={{ duration: 1.8, delay: revealed ? 0.6 : 0, ease: EASE_OUT }}
+              >
+                <MandalaWatermark className="w-[330px] h-[330px] lg:w-[480px] lg:h-[480px] animate-mandala-slow" />
+              </motion.div>
+            </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.2 }}
-            className="font-script text-[64px] sm:text-[76px] leading-[1.05] text-[#2D5037] font-normal"
-          >
-            {weddingData.groom.name}
-          </motion.h2>
+            <motion.p {...rise(0.1)} className="mb-2 font-display text-[10px] lg:text-xs uppercase tracking-[0.34em] text-[#586F5D]">
+              Together with their families
+            </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-5 font-serif italic text-lg sm:text-xl text-[#586F5D]"
-          >
-            We are getting married · {weddingData.mainDate.fullDate}
-          </motion.p>
+            <motion.h1
+              {...rise(0.2)}
+              className="font-script text-[clamp(52px,8.5svh,68px)] sm:text-[clamp(56px,8.5svh,80px)] leading-[1.02] text-[#2D5037] font-normal"
+            >
+              {weddingData.bride.name}
+            </motion.h1>
 
-          <motion.a
-            href="#story"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-6 inline-flex items-center gap-2 border-b border-[#2D5037]/40 pb-1 text-[10px] uppercase tracking-[0.26em] text-[#2D5037] font-semibold hover:border-[#2D5037] transition-colors"
-          >
-            <span>Unfold Our Story</span>
-            <ArrowDown className="w-3 h-3 text-[#C59B27]" />
-          </motion.a>
+            <motion.span
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={revealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
+              transition={{ duration: 0.8, delay: revealed ? 0.95 : 0, ease: EASE_OUT }}
+              className="-my-1 font-flourish text-4xl sm:text-5xl lg:text-6xl gold-foil"
+            >
+              &amp;
+            </motion.span>
+
+            <motion.h2
+              {...rise(0.35)}
+              className="font-script text-[clamp(52px,8.5svh,68px)] sm:text-[clamp(56px,8.5svh,80px)] leading-[1.02] text-[#2D5037] font-normal"
+            >
+              {weddingData.groom.name}
+            </motion.h2>
+
+            <motion.div {...rise(0.5)} className="mt-4 flex items-center gap-3">
+              <span className="h-px w-5 sm:w-8 bg-[#C59B27]/60" />
+              <p className="whitespace-nowrap font-display text-[11px] sm:text-sm lg:text-base tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#2D5037]">
+                {weddingData.mainDate.dayOfWeek} · {weddingData.mainDate.fullDate}
+              </p>
+              <span className="h-px w-5 sm:w-8 bg-[#C59B27]/60" />
+            </motion.div>
+
+            <motion.p {...rise(0.6)} className="mt-1.5 font-serif italic text-lg lg:text-xl text-[#586F5D]">
+              request the honour of your presence
+            </motion.p>
+
+            {/* Scroll cue: just a gently bobbing pointing hand, no text */}
+            <motion.a
+              href="#story"
+              aria-label="Scroll down to our story"
+              {...rise(0.75)}
+              className="mt-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#C59B27] transition-colors hover:text-[#A87F18]"
+            >
+              <motion.span
+                className="block"
+                animate={{ y: [0, 7, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <Pointer className="h-6 w-6 rotate-180" strokeWidth={1.5} />
+              </motion.span>
+            </motion.a>
+          </motion.div>
         </motion.div>
 
-        {/* Bottom of First Screen: Transparent Wedding Venue Graphic with Parallax */}
+        {/* Canva watercolour Gujarati palace, flush with the bottom of the screen.
+            The wrapper fills the space left under the text (and tucks slightly beneath it,
+            where the palace's sky is faded out anyway). It is a size container, so the image
+            is sized from BOTH the space's width and height (cqw/cqh): it can never overflow
+            the bottom and get a hard cut line, on any screen.
+            Blend + walk-in live on this wrapper (a transformed parent would isolate the blend). */}
         <motion.div
-          style={{ y: palaceY, scale: palaceScale }}
-          className="relative z-0 w-full pointer-events-none select-none mt-auto"
+          initial={{ scale: 1.1, opacity: 0 }}
+          animate={revealed ? { scale: 1, opacity: 1 } : { scale: 1.1, opacity: 0 }}
+          transition={{ duration: DOOR_EXIT_MS / 1000, ease: [0.45, 0, 0.15, 1], delay: revealed ? 0.2 : 0 }}
+          style={{ transformOrigin: "50% 100%", containerType: "size" }}
+          className="pointer-events-none relative z-0 mt-[1.5svh] flex min-h-0 w-full flex-1 select-none items-end justify-center blend-paper"
         >
-          <HeritageVenueBackdrop className="w-full h-auto" />
+          {weddingData.assets.heroIllustration ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={weddingData.assets.heroIllustration}
+              alt="Watercolour Gujarati haveli and temple"
+              draggable={false}
+              className="block h-auto max-w-none shrink-0 w-[min(120cqw,177cqh)] sm:w-[min(100cqw,177cqh)] lg:w-[min(860px,62cqw,177cqh)]"
+              style={{ maskImage: PALACE_MASK, WebkitMaskImage: PALACE_MASK, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
+            />
+          ) : (
+            <HeritageVenueBackdrop className="w-full h-auto" />
+          )}
         </motion.div>
       </section>
 
-      {/* SECOND BEAT: Airy Parents & Shayari Section (No Boxed Cards) */}
-      <section
-        id="story"
-        className="relative px-6 py-16 flex flex-col items-center text-center"
-      >
+      {/* Parents & shayari */}
+      <section id="story" className="relative px-6 py-16 flex flex-col items-center text-center overflow-hidden">
+        <PaisleyMotif className="pointer-events-none absolute -left-4 top-24 w-20 h-24 opacity-[0.14] rotate-[-18deg]" />
+        <PaisleyMotif className="pointer-events-none absolute -right-4 bottom-24 w-20 h-24 opacity-[0.14] rotate-[160deg]" />
+
         <FloralGarlandDivider className="mb-8" />
 
         <motion.blockquote
@@ -289,63 +244,46 @@ export function HeroSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.75 }}
-          className="max-w-sm font-serif italic text-lg sm:text-xl leading-relaxed text-[#586F5D]"
+          className="max-w-sm font-serif italic text-xl sm:text-[22px] leading-relaxed text-[#586F5D]"
         >
           &ldquo;{weddingData.openingShayari}&rdquo;
         </motion.blockquote>
 
-        <BotanicalSprig className="my-8 w-8 h-8" />
+        <KalashIcon className="my-8 w-10 h-10" />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.75, delay: 0.1 }}
-          className="space-y-8"
+          className="space-y-9"
         >
-          <div>
-            <p className="font-script text-4xl text-[#2D5037]">
-              {weddingData.bride.name}
-            </p>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#C59B27] font-semibold">
-              {weddingData.bride.parentsLabel}
-            </p>
-            <p className="mt-1 font-serif text-lg text-[#2B3A2E]">
-              {weddingData.bride.parentsNames}
-            </p>
-          </div>
+          {[weddingData.bride, weddingData.groom].map((person, idx) => (
+            <React.Fragment key={person.name}>
+              {idx === 1 && <BotanicalSprig className="mx-auto w-7 h-7" />}
+              <div>
+                <p className="font-script text-5xl text-[#2D5037] leading-tight">{person.name}</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.28em] text-[#C59B27] font-semibold">
+                  {person.parentsLabel}
+                </p>
+                <p className="mt-1 font-serif text-xl text-[#2B3A2E]">{person.parentsNames}</p>
+              </div>
+            </React.Fragment>
+          ))}
 
-          <div>
-            <p className="font-script text-4xl text-[#2D5037]">
-              {weddingData.groom.name}
-            </p>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#C59B27] font-semibold">
-              {weddingData.groom.parentsLabel}
-            </p>
-            <p className="mt-1 font-serif text-lg text-[#2B3A2E]">
-              {weddingData.groom.parentsNames}
-            </p>
-          </div>
-
-          {/* Editorial Date Lockup (inspired by Canva minimal floral reference) */}
+          {/* Editorial date lockup */}
           <div className="pt-4 flex flex-col items-center">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#586F5D] font-medium">
-              February
-            </p>
+            <p className="font-display text-xs uppercase tracking-[0.34em] text-[#586F5D]">February</p>
             <div className="mt-2 flex items-center justify-center gap-4 sm:gap-5">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#586F5D] font-medium">
+              <span className="font-display text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">
                 {weddingData.mainDate.dayOfWeek}
               </span>
-              <span className="border-x border-[#C59B27]/65 px-5 py-0.5 font-serif text-4xl font-semibold text-[#2D5037] leading-none">
+              <span className="border-x border-[#C59B27]/65 px-5 py-1 font-display text-5xl font-semibold leading-none gold-foil">
                 14
               </span>
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#586F5D] font-medium">
-                2027
-              </span>
+              <span className="font-display text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">2027</span>
             </div>
-            <p className="mt-3 font-serif italic text-sm text-[#586F5D]">
-              {weddingData.mainDate.vikramSamvat}
-            </p>
+            <p className="mt-3 font-serif italic text-base text-[#586F5D]">{weddingData.mainDate.vikramSamvat}</p>
           </div>
         </motion.div>
       </section>

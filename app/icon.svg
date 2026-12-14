@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon: a side-view lotus. Five broad petals keep a clear flower silhouette even at 16px. -->
+  <rect width="64" height="64" rx="14" fill="#2D5037"/>
+  <g transform="translate(32 33) scale(1.12) translate(-32 -30)">
+    <g stroke="#2D5037" stroke-width="1.1" stroke-linejoin="round">
+      <!-- outer petals, curling out to the sides -->
+      <path d="M32 47 C20 48 10 42 6 32 C17 30 27 36 32 47Z" fill="#C8952A"/>
+      <path d="M32 47 C44 48 54 42 58 32 C47 30 37 36 32 47Z" fill="#C8952A"/>
+      <!-- inner side petals -->
+      <path d="M32 47 C21 43 15 31 18 19 C26 23 32 34 32 47Z" fill="#E3AE3C"/>
+      <path d="M32 47 C43 43 49 31 46 19 C38 23 32 34 32 47Z" fill="#E3AE3C"/>
+      <!-- centre petal -->
+      <path d="M32 11 C40 20 41 35 32 47 C23 35 24 20 32 11Z" fill="#F6D27C"/>
+    </g>
+    <!-- soft vein on the centre petal -->
+    <path d="M32 18 C33.5 27 33.5 36 32 44" fill="none" stroke="#E3AE3C" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>
