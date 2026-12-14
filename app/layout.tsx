@@ -60,9 +60,10 @@ const tiroDevanagari = Tiro_Devanagari_Sanskrit({
 });
 
 const { bride, groom, mainDate } = weddingData;
-const COUPLE = `${bride.name} & ${groom.name}`;
+// Groom-side invitation: the groom is always named first.
+const COUPLE = `${groom.name} & ${bride.name}`;
 const TITLE = `${COUPLE} · Shubh Vivah`;
-const DESCRIPTION = `With the blessings of ${bride.parentsLines.join(" ")} and ${groom.parentsLines.join(" ")}, join us to celebrate the wedding of ${bride.fullName} & ${groom.fullName} on ${mainDate.dayOfWeek}, ${mainDate.fullDate}.`;
+const DESCRIPTION = `With the blessings of ${groom.parentsLines.join(" ")}, join us to celebrate the wedding of ${groom.fullName} & ${bride.fullName} on ${mainDate.dayOfWeek}, ${mainDate.fullDate}.`;
 const SHARE_IMAGE = {
   url: "/images/gujarati-palace.jpg",
   width: 1600,
@@ -76,8 +77,8 @@ export const metadata: Metadata = {
   title: `${TITLE} | ${mainDate.fullDate}`,
   description: DESCRIPTION,
   applicationName: TITLE,
-  keywords: [bride.fullName, groom.fullName, "wedding invitation", "Shubh Vivah", "Gujarati wedding", mainDate.fullDate],
-  authors: [{ name: "The Gandhi & Patel families" }],
+  keywords: [groom.fullName, bride.fullName, "wedding invitation", "Shubh Vivah", "Gujarati wedding", mainDate.fullDate],
+  authors: [{ name: "The Patel family" }],
   // A personal invitation: keep it out of search engines (link sharing still works).
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   formatDetection: { telephone: false, email: false, address: false },

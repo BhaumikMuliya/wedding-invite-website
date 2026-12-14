@@ -155,7 +155,7 @@ export function HeroSection() {
               {...rise(0.2)}
               className="font-script text-[clamp(52px,8.5svh,68px)] sm:text-[clamp(56px,8.5svh,80px)] leading-[1.02] text-[#2D5037] font-normal"
             >
-              {weddingData.bride.name}
+              {weddingData.groom.name}
             </motion.h1>
 
             <motion.span
@@ -171,7 +171,7 @@ export function HeroSection() {
               {...rise(0.35)}
               className="font-script text-[clamp(52px,8.5svh,68px)] sm:text-[clamp(56px,8.5svh,80px)] leading-[1.02] text-[#2D5037] font-normal"
             >
-              {weddingData.groom.name}
+              {weddingData.bride.name}
             </motion.h2>
 
             <motion.div {...rise(0.5)} className="mt-4 flex items-center gap-3">
@@ -258,7 +258,8 @@ export function HeroSection() {
           transition={{ duration: 0.75, delay: 0.1 }}
           className="space-y-9"
         >
-          {[weddingData.bride, weddingData.groom].map((person, idx) => (
+          {/* Groom-side invitation: the groom is always named first */}
+          {[weddingData.groom, weddingData.bride].map((person, idx) => (
             <React.Fragment key={person.fullName}>
               {idx === 1 && <BotanicalSprig className="mx-auto w-7 h-7" />}
               <div>
