@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useAnimationControls, type PanInfo } from "framer-motion";
-import { Hand, Moon, RotateCcw, Sun, Sunset } from "lucide-react";
+import { Hand, Moon, RotateCcw, Sun, SunMedium, Sunset } from "lucide-react";
 import { weddingData, type TimeOfDay, type WeddingFunction } from "@/src/data/weddingData";
 import { MandalaDivider, RitualIcon, PaisleyMotif } from "@/src/components/TraditionalMotifs";
 
@@ -29,11 +29,23 @@ const THEMES: Record<TimeOfDay, SkyTheme> = {
     Icon: Sun,
     background: "linear-gradient(180deg, #FFE2B3 0%, #FFEFD3 26%, #FCF5E6 52%, #FBF9F3 100%)",
     paperOpacity: 0.55,
-    title: "#2D5037",
-    body: "#586F5D",
-    muted: "#586F5D",
+    title: "#7A1F4B",
+    body: "#86566A",
+    muted: "#86566A",
     gold: "#B5730A",
     archFill: "rgba(250, 248, 242, 0.85)",
+    frame: "rgba(197, 155, 39, 0.45)",
+  },
+  afternoon: {
+    label: "Afternoon",
+    Icon: SunMedium,
+    background: "linear-gradient(180deg, #CFE5F0 0%, #E4F0F1 24%, #F7F3E9 52%, #FBF8F2 100%)",
+    paperOpacity: 0.5,
+    title: "#7A1F4B",
+    body: "#86566A",
+    muted: "#86566A",
+    gold: "#B5730A",
+    archFill: "rgba(255, 252, 245, 0.85)",
     frame: "rgba(197, 155, 39, 0.45)",
   },
   evening: {
@@ -41,7 +53,7 @@ const THEMES: Record<TimeOfDay, SkyTheme> = {
     Icon: Sunset,
     background: "linear-gradient(180deg, #F0A57A 0%, #F6C39A 20%, #FADFC4 42%, #FCF1E4 66%, #FBF7F0 100%)",
     paperOpacity: 0.5,
-    title: "#2D5037",
+    title: "#7A1F4B",
     body: "#5E5A45",
     muted: "#6B5A45",
     gold: "#A8561C",
@@ -51,7 +63,7 @@ const THEMES: Record<TimeOfDay, SkyTheme> = {
   night: {
     label: "Night",
     Icon: Moon,
-    background: "linear-gradient(180deg, #111B30 0%, #172640 34%, #1D3346 64%, #213F3D 100%)",
+    background: "linear-gradient(180deg, #1C1030 0%, #2A143F 34%, #3A1847 64%, #4A1D45 100%)",
     paperOpacity: 0.12,
     title: "#F7EED6",
     body: "#D8D2BE",
@@ -85,7 +97,7 @@ const SUN_RAYS = Array.from({ length: 16 }, (_, i) => {
   };
 });
 
-/** The sky painted behind a card: sunrise, sunset, or a starry night with a crescent moon. */
+/** The sky painted behind a card: sunrise, a clear midday sky, sunset, or a starry night with a full moon. */
 function CardSky({ timeOfDay }: { timeOfDay: TimeOfDay }) {
   if (timeOfDay === "morning") {
     return (
@@ -99,7 +111,7 @@ function CardSky({ timeOfDay }: { timeOfDay: TimeOfDay }) {
         </defs>
         {/* Rising sun glowing behind the ceremony icon */}
         <circle cx="160" cy="92" r="88" fill="url(#sky-morning-sun)" opacity="0.75" />
-        <g stroke="#E8A317" strokeOpacity="0.22" strokeWidth="1.2">
+        <g stroke="#F08A24" strokeOpacity="0.22" strokeWidth="1.2">
           {SUN_RAYS.map((r, i) => (
             <line key={i} x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} />
           ))}
@@ -110,6 +122,29 @@ function CardSky({ timeOfDay }: { timeOfDay: TimeOfDay }) {
           <ellipse cx="80" cy="143" rx="22" ry="9" />
           <ellipse cx="258" cy="128" rx="36" ry="8" />
           <ellipse cx="244" cy="122" rx="18" ry="8" />
+        </g>
+      </svg>
+    );
+  }
+  if (timeOfDay === "afternoon") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 320 480" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 h-full w-full">
+        <defs>
+          <radialGradient id="sky-noon-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFFBE8" />
+            <stop offset="45%" stopColor="#FFE9A6" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#FFE9A6" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* High midday sun, up in the corner of the arch */}
+        <circle cx="236" cy="62" r="62" fill="url(#sky-noon-sun)" opacity="0.9" />
+        <circle cx="236" cy="62" r="15" fill="#FFF3C4" opacity="0.95" />
+        {/* Light, drifting clouds */}
+        <g fill="#FFFFFF" opacity="0.8">
+          <ellipse cx="70" cy="118" rx="42" ry="9" />
+          <ellipse cx="88" cy="110" rx="22" ry="10" />
+          <ellipse cx="262" cy="150" rx="34" ry="8" />
+          <ellipse cx="250" cy="144" rx="17" ry="8" />
         </g>
       </svg>
     );
@@ -142,9 +177,16 @@ function CardSky({ timeOfDay }: { timeOfDay: TimeOfDay }) {
       {STARS.map((s, i) => (
         <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#FFF6DA" opacity={s.o} />
       ))}
-      {/* Crescent moon with a soft halo */}
-      <circle cx="248" cy="70" r="40" fill="#F2D27A" opacity="0.08" />
-      <path d="M262 52 A24 24 0 1 0 262 92 A19 19 0 1 1 262 52 Z" fill="#F7E3A6" opacity="0.95" />
+      {/* Full moon with a soft double halo and faint maria */}
+      <circle cx="248" cy="70" r="46" fill="#F2D27A" opacity="0.07" />
+      <circle cx="248" cy="70" r="32" fill="#F7E3A6" opacity="0.12" />
+      <circle cx="248" cy="70" r="22" fill="#FBEBBE" />
+      <g fill="#E6CC8A" opacity="0.55">
+        <circle cx="241" cy="63" r="5" />
+        <circle cx="255" cy="74" r="3.6" />
+        <circle cx="244" cy="79" r="2.6" />
+        <circle cx="256" cy="61" r="2" />
+      </g>
     </svg>
   );
 }
@@ -158,7 +200,7 @@ function CeremonyCard({ fn, index, total }: { fn: WeddingFunction; index: number
   const { Icon } = theme;
   return (
     <div
-      className="relative h-full w-full overflow-hidden rounded-t-[140px] rounded-b-2xl border border-[#C59B27]/60 shadow-[0_18px_40px_-18px_rgba(45,80,55,0.45)]"
+      className="relative h-full w-full overflow-hidden rounded-t-[140px] rounded-b-2xl border border-[#C59B27]/60 shadow-[0_18px_40px_-18px_rgba(122, 31, 75,0.45)]"
       style={{ background: theme.background }}
     >
       <CardSky timeOfDay={fn.timeOfDay} />
@@ -428,10 +470,10 @@ export function FunctionsCarousel() {
         className="text-center"
       >
         <p className="font-flourish text-3xl text-[#C59B27] leading-none">{weddingData.functionsHeading.eyebrow}</p>
-        <h2 className="mt-2 font-display text-2xl sm:text-[28px] font-semibold uppercase tracking-[0.16em] text-[#2D5037]">
+        <h2 className="mt-2 font-display text-2xl sm:text-[28px] font-semibold uppercase tracking-[0.16em] text-[#7A1F4B]">
           {weddingData.functionsHeading.title}
         </h2>
-        <p className="mt-2 mx-auto max-w-xs text-balance font-serif italic text-base text-[#586F5D]">
+        <p className="mt-2 mx-auto max-w-xs text-balance font-serif italic text-base text-[#86566A]">
           {weddingData.functionsHeading.subtitle}
         </p>
       </motion.div>
@@ -457,12 +499,12 @@ export function FunctionsCarousel() {
           }`}
         >
           <p className="font-flourish text-3xl leading-tight text-[#C59B27]">That&apos;s every ceremony</p>
-          <p className="mt-2 text-balance font-serif italic text-lg text-[#586F5D]">Gather the cards to see them again</p>
+          <p className="mt-2 text-balance font-serif italic text-lg text-[#86566A]">Gather the cards to see them again</p>
           <button
             type="button"
             onClick={restack}
             tabIndex={empty && !restacking ? 0 : -1}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#2D5037] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF8F2] shadow-[0_8px_20px_-6px_rgba(45,80,55,0.45)] transition-colors hover:bg-[#1E3826] cursor-pointer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#7A1F4B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#FDF5F3] shadow-[0_8px_20px_-6px_rgba(122, 31, 75,0.45)] transition-colors hover:bg-[#561236] cursor-pointer"
           >
             <RotateCcw className="h-4 w-4 text-[#F2C14E]" />
             Restack the cards
@@ -494,13 +536,13 @@ export function FunctionsCarousel() {
             key={fn.id}
             aria-hidden="true"
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === top ? "w-6 bg-[#C59B27]" : i < top ? "w-1.5 bg-[#C59B27]/45" : "w-1.5 bg-[#2D5037]/25"
+              i === top ? "w-6 bg-[#C59B27]" : i < top ? "w-1.5 bg-[#C59B27]/45" : "w-1.5 bg-[#7A1F4B]/25"
             }`}
           />
         ))}
       </div>
 
-      <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-[#586F5D]/80">
+      <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-[#86566A]/80">
         <motion.span animate={{ x: [-4, 4, -4] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
           <Hand className="w-3.5 h-3.5" />
         </motion.span>

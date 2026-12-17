@@ -6,10 +6,11 @@ export type RitualIconKey =
   | "lunch"
   | "baarat"
   | "hastmelap"
-  | "dinner";
+  | "dinner"
+  | "mosalu";
 
-/** Drives each ceremony card's sky: sunrise, sunset or a starry night. */
-export type TimeOfDay = "morning" | "evening" | "night";
+/** Drives each ceremony card's sky: sunrise, midday, sunset or a moonlit night. */
+export type TimeOfDay = "morning" | "afternoon" | "evening" | "night";
 
 export interface WeddingFunction {
   id: string;
@@ -98,12 +99,12 @@ export interface WeddingData {
 
 export const weddingData: WeddingData = {
   assets: {
-    heroIllustration: "/images/gujarati-palace.jpg",
+    heroIllustration: "/images/bride-palace.jpg",
     floralDivider: "/images/floral-garland.jpg",
     backgroundTexture: "/images/paper-texture.jpg",
     petalImage: "",
-    floralCorner: "/images/floral-corner.png",
-    doorImage: "/images/haveli-doors.jpg",
+    floralCorner: "/images/bride-floral-corner.png",
+    doorImage: "/images/bride-doors.jpg",
   },
   auspiciousHeader: "|| Shree Ganeshay Namah ||",
   auspiciousHeaderDeva: "॥ श्री गणेशाय नमः ॥",
@@ -128,9 +129,9 @@ export const weddingData: WeddingData = {
     month: "January",
     year: "2027",
   },
-  monogram: "M & S",
+  monogram: "S & M",
   entryOverlay: {
-    sealLabel: "M & S",
+    sealLabel: "S & M",
     subtitle: "Shubh Vivah",
     subtitleDeva: "शुभ विवाह",
     tapHint: "Tap the royal seal to open invitation",
@@ -146,7 +147,7 @@ export const weddingData: WeddingData = {
       id: "ganesh-sthapana",
       name: "Ganesh Sthapana",
       timeOfDay: "morning",
-      time: "8:00 AM",
+      time: "8:35 AM",
       vibe: "Auspicious Beginning",
       description:
         "Invoking Lord Ganesha's blessings for a joyful and obstacle-free celebration.",
@@ -154,32 +155,10 @@ export const weddingData: WeddingData = {
       accentColor: "crimson",
     },
     {
-      id: "pithi-haldi",
-      name: "Pithi / Haldi",
-      timeOfDay: "morning",
-      time: "9:00 AM",
-      vibe: "Turmeric & Marigold",
-      description:
-        "Golden turmeric, fragrant rosewater and playful blessings under the morning sun.",
-      icon: "haldi",
-      accentColor: "marigold",
-    },
-    {
-      id: "mandap-muhurat",
-      name: "Mandap Muhurat",
-      timeOfDay: "morning",
-      time: "9:30 AM",
-      vibe: "Sacred Pillars & Blessings",
-      description:
-        "Raising the sacred mandap pillars with Vedic chants and ancestral grace.",
-      icon: "mandap",
-      accentColor: "gold",
-    },
-    {
       id: "grahshanti",
       name: "Grahshanti",
       timeOfDay: "morning",
-      time: "10:45 AM",
+      time: "10:35 AM",
       vibe: "Peace & Harmony",
       description:
         "Navagraha prayers for harmony, prosperity and lifelong serenity.",
@@ -187,15 +166,26 @@ export const weddingData: WeddingData = {
       accentColor: "crimson",
     },
     {
-      id: "jaan-prasthan",
-      name: "Jaan Prasthan",
-      timeOfDay: "evening",
-      time: "4:30 PM",
-      vibe: "Music, Dhol & Dance",
+      id: "mosalu",
+      name: "Mosalu",
+      timeOfDay: "morning",
+      time: "10:55 AM",
+      vibe: "Mama's Blessings",
       description:
-        "The groom's procession sets out amidst dhol beats, shehnai and joyful dance.",
-      icon: "baarat",
+        "The bride's maternal family arrives bearing gifts, sarees and heartfelt blessings.",
+      icon: "mosalu",
       accentColor: "gold",
+    },
+    {
+      id: "pithi",
+      name: "Pithi",
+      timeOfDay: "afternoon",
+      time: "12:35 PM",
+      vibe: "Turmeric & Marigold",
+      description:
+        "Golden turmeric, fragrant rosewater and playful blessings under the midday sun.",
+      icon: "haldi",
+      accentColor: "marigold",
     },
     {
       id: "hast-melap",
@@ -204,7 +194,7 @@ export const weddingData: WeddingData = {
       time: "9:15 PM",
       vibe: "Sacred Union of Hands",
       description:
-        "Under a sky full of stars, two hands and two hearts are joined forever.",
+        "Under a full moon and a sky of stars, two hands and two hearts are joined forever.",
       icon: "hastmelap",
       accentColor: "crimson",
     },
@@ -218,22 +208,22 @@ export const weddingData: WeddingData = {
       "Tamari haajri thi aa shubh avsar vadhu ujjwal banse.",
     ],
     gujaratiWelcome:
-      "Your presence is the most cherished gift. Come bless Mann & Srushti as they begin their forever together.",
+      "Your presence is the most cherished gift. Come bless Srushti & Mann as they begin their forever together.",
   },
   venue: {
     eyebrow: "Wedding Venue",
-    name: "Shivam Party Plot",
-    city: "Sama · Vadodara",
+    name: "Aatithya Party Plot",
+    city: "Vemali · Vadodara",
     addressLines: [
-      "Before M.S. Hostel,",
-      "Sama Savli Road,",
-      "Vadodara 390024",
+      "Sama-Savli Road, Canal Road,",
+      "Behind McDonald's, Vemali,",
+      "Vadodara, Gujarat 390024",
     ],
-    mapUrl: "https://maps.app.goo.gl/1r42qDJX4XNPmeQq9",
+    mapUrl: "https://maps.app.goo.gl/TqvTxj938uKZxhVy8",
     mapButtonLabel: "Open in Google Maps",
   },
   footer: {
-    familiesLine: "With warm regards from the Patel family",
+    familiesLine: "With warm regards from the Gandhi family",
     closingNote: "Awaiting your gracious presence",
     backToTopLabel: "Back to Top",
   },

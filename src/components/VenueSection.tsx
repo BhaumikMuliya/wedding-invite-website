@@ -32,18 +32,18 @@ export function VenueSection() {
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-sm py-4"
       >
-        <h2 className="font-deva text-4xl text-[#2D5037] leading-snug">
+        <h2 className="font-deva text-4xl text-[#7A1F4B] leading-snug">
           {weddingData.blessingsInterlude.sanskritTitleDeva}
         </h2>
         <p className="mt-1 font-display text-sm uppercase tracking-[0.3em] gold-foil">
           {weddingData.blessingsInterlude.sanskritTitle}
         </p>
-        <p className="mt-2 text-[10px] uppercase tracking-[0.26em] text-[#586F5D] font-medium">
+        <p className="mt-2 text-[10px] uppercase tracking-[0.26em] text-[#86566A] font-medium">
           {weddingData.blessingsInterlude.sanskritSubtitle}
         </p>
 
         {/* Each verse line wraps once at most, evenly, instead of leaving a lone word behind */}
-        <div className="my-6 space-y-2 font-serif italic text-[clamp(18px,5.2vw,21px)] leading-snug text-[#2B3A2E]">
+        <div className="my-6 space-y-2 font-serif italic text-[clamp(18px,5.2vw,21px)] leading-snug text-[#43202F]">
           {weddingData.blessingsInterlude.shayariLines.map((line, idx) => (
             <p key={idx} className="text-balance">
               {line}
@@ -51,7 +51,7 @@ export function VenueSection() {
           ))}
         </div>
 
-        <p className="text-balance font-serif text-lg leading-relaxed text-[#586F5D]">
+        <p className="text-balance font-serif text-lg leading-relaxed text-[#86566A]">
           {weddingData.blessingsInterlude.gujaratiWelcome}
         </p>
       </motion.div>
@@ -72,22 +72,22 @@ export function VenueSection() {
             aria-hidden="true"
             animate={{ scale: [1, 1.38, 1], opacity: [0.5, 0, 0.5] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 rounded-full border border-[#E8A317]"
+            className="absolute inset-0 rounded-full border border-[#F08A24]"
           />
-          <MapPin className="w-5 h-5 text-[#2D5037]" />
+          <MapPin className="w-5 h-5 text-[#7A1F4B]" />
         </div>
 
         <p className="mt-4 font-flourish text-3xl text-[#C59B27] leading-none">
           {weddingData.venue.eyebrow}
         </p>
-        <h3 className="mt-3 whitespace-nowrap font-display text-[clamp(19px,6vw,24px)] font-semibold uppercase tracking-[0.1em] text-[#2D5037] leading-snug">
+        <h3 className="mt-3 whitespace-nowrap font-display text-[clamp(19px,6vw,24px)] font-semibold uppercase tracking-[0.1em] text-[#7A1F4B] leading-snug">
           {weddingData.venue.name}
         </h3>
-        <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#586F5D] font-medium">
+        <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#86566A] font-medium">
           {weddingData.venue.city}
         </p>
 
-        <address className="mt-4 space-y-0.5 font-serif text-[clamp(17px,4.9vw,19px)] not-italic text-[#2B3A2E]">
+        <address className="mt-4 space-y-0.5 font-serif text-[clamp(17px,4.9vw,19px)] not-italic text-[#43202F]">
           {weddingData.venue.addressLines.map((line, idx) => (
             <p key={idx} className="whitespace-nowrap">
               {line}
@@ -101,7 +101,7 @@ export function VenueSection() {
           rel="noopener noreferrer"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
-          className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#2D5037] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF8F2] shadow-[0_8px_20px_-6px_rgba(45,80,55,0.45)] transition-colors hover:bg-[#1E3826]"
+          className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#7A1F4B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#FDF5F3] shadow-[0_8px_20px_-6px_rgba(122, 31, 75,0.45)] transition-colors hover:bg-[#561236]"
         >
           <MapPin className="w-4 h-4 text-[#F2C14E]" />
           <span>{weddingData.venue.mapButtonLabel}</span>
@@ -125,15 +125,15 @@ export function VenueSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9 }}
-          className="font-script text-6xl text-[#2D5037]"
+          className="font-script text-6xl text-[#7A1F4B]"
         >
           {weddingData.monogram}
         </motion.p>
 
-        <p className="mt-3 max-w-xs px-6 text-balance font-serif text-xl text-[#2B3A2E]">
+        <p className="mt-3 max-w-xs px-6 text-balance font-serif text-xl text-[#43202F]">
           {weddingData.footer.familiesLine}
         </p>
-        <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">
+        <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#86566A]">
           {weddingData.footer.closingNote}
         </p>
 
@@ -141,7 +141,7 @@ export function VenueSection() {
           type="button"
           onClick={scrollToTop}
           whileTap={{ scale: 0.95 }}
-          className="mt-8 inline-flex items-center gap-1.5 border-b border-[#2D5037]/35 pb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2D5037] transition-colors hover:border-[#2D5037] cursor-pointer"
+          className="mt-8 inline-flex items-center gap-1.5 border-b border-[#7A1F4B]/35 pb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7A1F4B] transition-colors hover:border-[#7A1F4B] cursor-pointer"
         >
           <ArrowUp className="w-3.5 h-3.5 text-[#C59B27]" />
           <span>{weddingData.footer.backToTopLabel}</span>

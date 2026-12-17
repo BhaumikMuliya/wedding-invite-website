@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #FAF8F2;
-  --ivory-warm: #F3EFE2;
-  --botanical: #2D5037;
-  --botanical-deep: #1E3826;
-  --sage: #586F5D;
+  --ivory: #FDF5F3;
+  --ivory-warm: #F8E6E8;
+  --botanical: #7A1F4B;
+  --botanical-deep: #561236;
+  --sage: #86566A;
   --gold: #C59B27;
   --gold-light: #E5C86B;
-  --marigold: #E8A317;
-  --ink: #2B3A2E;
-  --ink-muted: #586F5D;
+  --marigold: #F08A24;
+  --ink: #43202F;
+  --ink-muted: #86566A;
 }
 
 @theme inline {
@@ -32,7 +32,6 @@
   --font-sans: var(--font-sans);
 }
 
-/* Handmade cotton paper (Canva-generated, faint paisley watermark) with CSS warmth on top */
 /*
  * Handmade cotton paper, generated rather than tiled from a photo, so it can never show
  * a seam at any screen size:
@@ -43,20 +42,20 @@
  * Watermark motifs are real elements on top (see <PaperWatermarks />), not baked in.
  */
 .paper-texture {
-  background-color: #FAF7EE;
+  background-color: #FDF2F0;
   background-image:
-    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 253, 246, 0.85) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 30% at 12% 30%, rgba(232, 163, 23, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 250, 248, 0.85) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 30% at 12% 30%, rgba(240, 138, 36, 0.04) 0%, transparent 70%),
     radial-gradient(ellipse 60% 30% at 88% 68%, rgba(197, 155, 39, 0.04) 0%, transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .24 .5 0 0 0 -.19'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 2400' preserveAspectRatio='none'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .0016' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .68 0 0 0 0 .45 .45 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='800' height='2400' filter='url(%23m)'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .46 0 0 0 0 .28 0 0 0 0 .32 .5 0 0 0 -.19'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 2400' preserveAspectRatio='none'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .0016' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .58 0 0 0 0 .62 .45 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='800' height='2400' filter='url(%23m)'/%3E%3C/svg%3E");
   background-size: auto, auto, auto, 220px 220px, 100% 100%;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
 }
 
 /* Scroll container behind the page: same paper tone, so overscroll never shows a seam */
 .paper-backdrop {
-  background-color: #FAF7EE;
+  background-color: #FDF2F0;
 }
 
 /* Faint watermark: makes white image backgrounds disappear into the paper */
@@ -174,7 +173,7 @@
 .petal-tumble {
   animation: petalTumble var(--tumble, 6s) linear infinite;
   will-change: transform;
-  filter: drop-shadow(0 1px 1px rgba(45, 80, 55, 0.12));
+  filter: drop-shadow(0 1px 1px rgba(122, 31, 75, 0.12));
 }
 
 @media (prefers-reduced-motion: reduce) {

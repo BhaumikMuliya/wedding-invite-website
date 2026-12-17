@@ -40,8 +40,8 @@ export function PetalShape({ kind }: { kind: PetalKind }) {
       // Soft blush-white rose petal
       return (
         <>
-          <path d="M12 2 C18 5 21 12 18 18 C16 21.5 12 22 12 22 C12 22 8 21.5 6 18 C3 12 6 5 12 2 Z" fill="#FFF7F0" stroke="#E9CDB8" strokeWidth="0.6" />
-          <path d="M12 5 C14 9 14 14 12 19" stroke="#F1D9C6" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+          <path d="M12 2 C18 5 21 12 18 18 C16 21.5 12 22 12 22 C12 22 8 21.5 6 18 C3 12 6 5 12 2 Z" fill="#FBD3DE" stroke="#EBA3BA" strokeWidth="0.6" />
+          <path d="M12 5 C14 9 14 14 12 19" stroke="#F4BCCD" strokeWidth="0.8" fill="none" strokeLinecap="round" />
         </>
       );
     case "marigold":
@@ -49,8 +49,8 @@ export function PetalShape({ kind }: { kind: PetalKind }) {
       return (
         <path
           d="M12 3 C15 3 18 6 18 10 C19 13 17 17 15 19 C14 21 13 21 12 22 C11 21 10 21 9 19 C7 17 5 13 6 10 C6 6 9 3 12 3 Z"
-          fill="#F2B533"
-          stroke="#D98E0B"
+          fill="#F5A23A"
+          stroke="#E0700F"
           strokeWidth="0.6"
         />
       );
@@ -59,7 +59,7 @@ export function PetalShape({ kind }: { kind: PetalKind }) {
       return (
         <g transform="translate(12 12)">
           {[0, 72, 144, 216, 288].map((a) => (
-            <ellipse key={a} cx="0" cy="-5.5" rx="3" ry="5.5" fill="#FFFFFF" stroke="#E5DFC8" strokeWidth="0.5" transform={`rotate(${a})`} />
+            <ellipse key={a} cx="0" cy="-5.5" rx="3" ry="5.5" fill="#F7A9C2" stroke="#E07FA3" strokeWidth="0.5" transform={`rotate(${a})`} />
           ))}
           <circle r="1.8" fill="#F2C14E" />
         </g>
@@ -67,8 +67,8 @@ export function PetalShape({ kind }: { kind: PetalKind }) {
     case "leaf":
       return (
         <>
-          <path d="M12 2 C16.5 6.5 18 12 12 21.5 C6 12 7.5 6.5 12 2 Z" fill="#4E7356" fillOpacity="0.85" />
-          <path d="M12 4 V19" stroke="#C5D3C2" strokeOpacity="0.6" strokeWidth="0.7" />
+          <path d="M12 2 C16.5 6.5 18 12 12 21.5 C6 12 7.5 6.5 12 2 Z" fill="#5F7E45" fillOpacity="0.85" />
+          <path d="M12 4 V19" stroke="#D9E3C6" strokeOpacity="0.6" strokeWidth="0.7" />
         </>
       );
   }
@@ -87,7 +87,7 @@ export function PetalShower({ active }: { active: boolean }) {
         <svg
           key={i}
           viewBox="0 0 24 24"
-          className="absolute top-0 animate-petal-shower opacity-0 drop-shadow-[0_2px_2px_rgba(45,80,55,0.15)]"
+          className="absolute top-0 animate-petal-shower opacity-0 drop-shadow-[0_2px_2px_rgba(122, 31, 75,0.15)]"
           style={
             {
               left: `${p.left}%`,

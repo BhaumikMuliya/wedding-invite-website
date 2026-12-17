@@ -121,9 +121,9 @@ export function HeroSection() {
         >
           {/* Ganesh invocation */}
           <motion.div {...rise(0)} className="flex flex-col items-center px-4">
-            <GaneshaIcon className="w-9 h-9 lg:w-11 lg:h-11 text-[#2D5037]" />
+            <GaneshaIcon className="w-9 h-9 lg:w-11 lg:h-11 text-[#7A1F4B]" />
             <p className="mt-1 font-deva text-lg lg:text-xl text-[#B5730A]">{weddingData.auspiciousHeaderDeva}</p>
-            <p className="mt-0.5 font-display text-[9px] lg:text-[11px] uppercase tracking-[0.32em] text-[#586F5D]">
+            <p className="mt-0.5 font-display text-[9px] lg:text-[11px] uppercase tracking-[0.32em] text-[#86566A]">
               Shree Ganeshay Namah
             </p>
           </motion.div>
@@ -147,15 +147,15 @@ export function HeroSection() {
               </motion.div>
             </motion.div>
 
-            <motion.p {...rise(0.1)} className="mb-2 font-display text-[10px] lg:text-xs uppercase tracking-[0.34em] text-[#586F5D]">
+            <motion.p {...rise(0.1)} className="mb-2 font-display text-[10px] lg:text-xs uppercase tracking-[0.34em] text-[#86566A]">
               Together with their families
             </motion.p>
 
             <motion.h1
               {...rise(0.2)}
-              className="font-script text-[clamp(52px,8.5svh,68px)] sm:text-[clamp(56px,8.5svh,80px)] leading-[1.02] text-[#2D5037] font-normal"
+              className="font-script text-[clamp(52px,8.5svh,68px)] sm:text-[clamp(56px,8.5svh,80px)] leading-[1.02] text-[#7A1F4B] font-normal"
             >
-              {weddingData.groom.name}
+              {weddingData.bride.name}
             </motion.h1>
 
             <motion.span
@@ -169,20 +169,20 @@ export function HeroSection() {
 
             <motion.h2
               {...rise(0.35)}
-              className="font-script text-[clamp(52px,8.5svh,68px)] sm:text-[clamp(56px,8.5svh,80px)] leading-[1.02] text-[#2D5037] font-normal"
+              className="font-script text-[clamp(52px,8.5svh,68px)] sm:text-[clamp(56px,8.5svh,80px)] leading-[1.02] text-[#7A1F4B] font-normal"
             >
-              {weddingData.bride.name}
+              {weddingData.groom.name}
             </motion.h2>
 
             <motion.div {...rise(0.5)} className="mt-4 flex items-center gap-3">
               <span className="h-px w-5 sm:w-8 bg-[#C59B27]/60" />
-              <p className="whitespace-nowrap font-display text-[11px] sm:text-sm lg:text-base tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#2D5037]">
+              <p className="whitespace-nowrap font-display text-[11px] sm:text-sm lg:text-base tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#7A1F4B]">
                 {weddingData.mainDate.dayOfWeek} · {weddingData.mainDate.fullDate}
               </p>
               <span className="h-px w-5 sm:w-8 bg-[#C59B27]/60" />
             </motion.div>
 
-            <motion.p {...rise(0.6)} className="mt-1.5 font-serif italic text-lg lg:text-xl text-[#586F5D]">
+            <motion.p {...rise(0.6)} className="mt-1.5 font-serif italic text-lg lg:text-xl text-[#86566A]">
               request the honour of your presence
             </motion.p>
 
@@ -221,7 +221,7 @@ export function HeroSection() {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={weddingData.assets.heroIllustration}
-              alt="Watercolour Gujarati haveli and temple"
+              alt="Watercolour pink palace with marigold garlands"
               draggable={false}
               className="block h-auto max-w-none shrink-0 w-[min(120cqw,177cqh)] sm:w-[min(100cqw,177cqh)] lg:w-[min(860px,62cqw,177cqh)]"
               style={{ maskImage: PALACE_MASK, WebkitMaskImage: PALACE_MASK, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
@@ -244,7 +244,7 @@ export function HeroSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.75 }}
-          className="max-w-sm text-balance font-serif italic text-xl sm:text-[22px] leading-relaxed text-[#586F5D]"
+          className="max-w-sm text-balance font-serif italic text-xl sm:text-[22px] leading-relaxed text-[#86566A]"
         >
           &ldquo;{weddingData.openingShayari}&rdquo;
         </motion.blockquote>
@@ -258,19 +258,19 @@ export function HeroSection() {
           transition={{ duration: 0.75, delay: 0.1 }}
           className="space-y-9"
         >
-          {/* Groom-side invitation: the groom is always named first */}
-          {[weddingData.groom, weddingData.bride].map((person, idx) => (
+          {/* Bride-side invitation: the bride is always named first */}
+          {[weddingData.bride, weddingData.groom].map((person, idx) => (
             <React.Fragment key={person.fullName}>
               {idx === 1 && <BotanicalSprig className="mx-auto w-7 h-7" />}
               <div>
-                <p className="whitespace-nowrap font-script text-[clamp(40px,12.5vw,52px)] text-[#2D5037] leading-tight">
+                <p className="whitespace-nowrap font-script text-[clamp(40px,12.5vw,52px)] text-[#7A1F4B] leading-tight">
                   {person.fullName}
                 </p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.28em] text-[#C59B27] font-semibold">
                   {person.parentsLabel}
                 </p>
                 {/* Parents' names on deliberate lines, sized so neither line ever wraps */}
-                <p className="mt-1 font-serif text-[clamp(17px,5.2vw,21px)] leading-snug text-[#2B3A2E]">
+                <p className="mt-1 font-serif text-[clamp(17px,5.2vw,21px)] leading-snug text-[#43202F]">
                   {person.parentsLines.map((line) => (
                     <span key={line} className="block whitespace-nowrap">
                       {line}
@@ -283,15 +283,15 @@ export function HeroSection() {
 
           {/* Editorial date lockup */}
           <div className="pt-4 flex flex-col items-center">
-            <p className="font-display text-xs uppercase tracking-[0.34em] text-[#586F5D]">{weddingData.mainDate.month}</p>
+            <p className="font-display text-xs uppercase tracking-[0.34em] text-[#86566A]">{weddingData.mainDate.month}</p>
             <div className="mt-2 flex items-center justify-center gap-4 sm:gap-5">
-              <span className="font-display text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">
+              <span className="font-display text-[11px] uppercase tracking-[0.22em] text-[#86566A]">
                 {weddingData.mainDate.dayOfWeek}
               </span>
               <span className="border-x border-[#C59B27]/65 px-5 py-1 font-display text-5xl font-semibold leading-none gold-foil">
                 {weddingData.mainDate.day}
               </span>
-              <span className="font-display text-[11px] uppercase tracking-[0.22em] text-[#586F5D]">
+              <span className="font-display text-[11px] uppercase tracking-[0.22em] text-[#86566A]">
                 {weddingData.mainDate.year}
               </span>
             </div>
