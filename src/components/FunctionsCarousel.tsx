@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useAnimationControls, type PanInfo } from "framer-motion";
-import { Hand, Moon, RotateCcw, Sun, SunMedium, Sunset } from "lucide-react";
+import { Hand, Moon, RotateCcw, Sun, SunMedium, Sunset, UtensilsCrossed } from "lucide-react";
 import { weddingData, type TimeOfDay, type WeddingFunction } from "@/src/data/weddingData";
 import { MandalaDivider, RitualIcon, PaisleyMotif } from "@/src/components/TraditionalMotifs";
 
@@ -265,9 +265,20 @@ function CeremonyCard({ fn, index, total }: { fn: WeddingFunction; index: number
           {fn.description}
         </p>
 
-        <p className="mt-auto pt-4 text-balance font-flourish text-2xl leading-tight" style={{ color: theme.gold }}>
-          {fn.vibe}
-        </p>
+        <div className="mt-auto flex flex-col items-center pt-4">
+          {fn.meal && (
+            <p
+              className="mb-3 inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.16em]"
+              style={{ color: theme.title, borderColor: theme.frame, background: theme.archFill }}
+            >
+              <UtensilsCrossed className="h-3.5 w-3.5 shrink-0" style={{ color: theme.gold }} aria-hidden="true" />
+              {fn.meal}
+            </p>
+          )}
+          <p className="text-balance font-flourish text-2xl leading-tight" style={{ color: theme.gold }}>
+            {fn.vibe}
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -390,7 +401,7 @@ function DeckCard({
       }
       role={isTop ? "button" : undefined}
       tabIndex={isTop ? 0 : -1}
-      aria-label={isTop ? `${fn.name}, ${fn.time}. Press Enter to see the next ceremony.` : undefined}
+      aria-label={isTop ? `${fn.name}, ${fn.time}${fn.meal ? `. ${fn.meal}` : ""}. Press Enter to see the next ceremony.` : undefined}
       aria-hidden={!isTop}
       style={{
         zIndex: depth === null ? 60 + index : 50 - depth,

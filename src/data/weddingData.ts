@@ -19,6 +19,8 @@ export interface WeddingFunction {
   time: string;
   vibe: string;
   description: string;
+  /** Optional meal served around this ceremony, shown as its own line on the card. */
+  meal?: string;
   icon: RitualIconKey;
   accentColor: "crimson" | "gold" | "marigold";
 }
@@ -184,6 +186,7 @@ export const weddingData: WeddingData = {
       vibe: "Turmeric & Marigold",
       description:
         "Golden turmeric, fragrant rosewater and playful blessings under the midday sun.",
+      meal: "Lunch · 12:00 PM onwards",
       icon: "haldi",
       accentColor: "marigold",
     },
@@ -195,6 +198,7 @@ export const weddingData: WeddingData = {
       vibe: "Sacred Union of Hands",
       description:
         "Under a full moon and a sky of stars, two hands and two hearts are joined forever.",
+      meal: "Dinner · 7:30 PM onwards",
       icon: "hastmelap",
       accentColor: "crimson",
     },
